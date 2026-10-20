@@ -423,105 +423,175 @@ export const en = {
         },
     },
 
-    // NOTE: /about currently mirrors /terms in the working tree (uncommitted local change).
-    // It gets its own copy block so both pages keep their exact current wording.
     about: {
-        code: "COMMISSION FILE / T.O.S.",
-        status: "READ BEFORE REQUESTING",
-        eyebrow: "NAVYRI COMMISSIONS",
-        title: "~ TERMS OF SERVICE ~",
-        summary: [
-            "By commissioning Navyri, you agree to these Terms of Service.",
-            "Please read this file before submitting a request or sending any payment.",
+        update: "archive entry: august 2026",
+        title: "~ about navyri / personal file ~",
+        portrait: {
+            code: "ARCHIVE PORTRAIT / 01",
+            title: "navyri fullbody portrait",
+            ratio: "fullbody",
+            alt: "Navyri's fullbody VTuber avatar",
+        },
+        lead: "Hi, I'm Navyri — a Colombian VTuber, self-taught illustrator, collector, and systems and computing engineering student.",
+        intro: [
+            "I have been drawing for as long as I can remember. I mainly create anime and chibi-inspired artwork, especially **emotes**, **badges**, **profile pictures**, **banners**, and other custom assets for creators and their communities. I do not limit myself to one specific art style; I enjoy learning, experimenting, and adapting each piece to the personality behind it.",
+            "Outside of art, I'm deeply into **technology**, **programming**, **hardware**, and making things with my own hands. I enjoy building creative projects, working with code, editing my own videos, and turning small ideas into something real — whether that means a digital asset, a handmade accessory, or a new project to learn from.",
+            "I'm also a collector at heart. My collection began with the toys I grew up with and carefully kept throughout the years. What started as something personal slowly became a special collection focused on **Generation 4 My Little Pony**, **Generation 1 Monster High**, and My Little Pony trading cards. I organize part of it in Notion, where I also keep track of my wishlist and collecting goals.",
+            "When I'm not drawing or studying, I'm probably watching anime or k-dramas, trying to get better at a game, working on a craft, listening to music, or enjoying sleep. This site is my little corner of the internet: a place for commissions, projects, collectibles, handmade creations, and everything I enjoy sharing.",
         ],
-        quickNotes: [
-            {
-                label: "PERSONAL USE",
-                text: "All commissions are for personal use only. Navyri retains the copyright to the artwork.",
+        secondaryPortrait: {
+            code: "AVATAR FILE / 02",
+            title: "Navyri portrait",
+            ratio: "portrait",
+            alt: "Navyri's secondary VTuber avatar portrait",
+        },
+        sideNote: {
+            label: "personal archive",
+            text: "art · games · tech · collection · handmade things",
+        },
+        quickFile: {
+            label: "quick file",
+            details: [
+                { term: "name", description: "Navyri", accent: false },
+                { term: "location", description: "Colombia", accent: false },
+                { term: "pronouns", description: "she / her", accent: false },
+                { term: "type", description: "INTP", accent: false },
+                { term: "signal", description: "commissions open", accent: true },
+            ],
+        },
+        slots: {
+            process: { code: "PROCESS CAPTURE / 03", title: "art process / workspace" },
+            collection: { code: "COLLECTION CAPTURE / 04", title: "figures / cards / archive" },
+            game: { code: "GAME FILE / 05", title: "game screenshot / gif" },
+            media: { code: "MEDIA STRIP / 06", title: "anime / film / media strip" },
+        },
+        pending: {
+            title: "IMAGE PENDING",
+            note: "coming soon",
+        },
+        artistNotes: {
+            title: "~ ARTIST NOTES ~",
+            subtitle: "digital + handmade",
+            paragraphs: [
+                "I mainly create anime and chibi-inspired art, especially emotes, badges, profile pictures, banners, and custom assets for creators and their communities. I do not limit myself to one fixed style; I enjoy learning, experimenting, and adapting each piece to the person, mood, and story behind it.",
+                "My current art tools are Procreate on my 11-inch iPad Pro, Paint Tool SAI, Clip Studio Paint, and a well-loved 2013 Wacom Intuos CTL-480.",
+            ],
+            action: "explore commissions",
+        },
+        collectionArchive: {
+            title: "~ COLLECTION ARCHIVE ~",
+            subtitle: "kept with care",
+            paragraphs: [
+                "I have always been a collector at heart. The foundation of my collection is made of toys I grew up with and carefully kept through the years. Over time, they became part of a personal archive focused on **Generation 4 My Little Pony**, **Generation 1 Monster High**, and My Little Pony trading cards.",
+                "I keep part of my collection and wishlist organized in Notion, where I can document the pieces, memories, and goals that matter to me.",
+            ],
+            action: "view collection & wishlist archive",
+        },
+        likes: {
+            title: "~ THINGS I LIKE ~",
+            subtitle: "usual signals",
+            tags: [
+                "anime",
+                "horror games",
+                "soulslikes",
+                "technology",
+                "hardware",
+                "collecting",
+                "handmade crafts",
+                "video editing",
+                "coding",
+                "Italian food",
+            ],
+        },
+        games: {
+            title: "~ GAME ARCHIVE ~",
+            steamLink: "Steam library",
+            intro: "I love horror, psychological stories, soulslikes, co-op games, and strange worlds that are easy to get lost in for a while.",
+            favorite: {
+                label: "games I like",
+                note: "games I have played and keep close to my heart.",
             },
-            {
-                label: "CONFIRM BEFORE PAYING",
-                text: "Do not send payment before the request, scope, quote, queue/slot and payment method have been confirmed privately.",
+            wantToPlay: {
+                label: "want to play",
+                note: "already in my library — waiting for the right moment.",
+                empty: "loading the next save file...",
             },
-            {
-                label: "DIGITAL DELIVERY",
-                text: "Final files are delivered by email after full payment is received.",
+            wishlist: {
+                label: "wishlist",
+                note: "games I do not own yet, but hope to play someday.",
             },
-        ],
-        indexLabel: "FILE INDEX",
-        index: [
-            { href: "#general", label: "01 / General terms" },
-            { href: "#payment", label: "02 / Payment & delivery" },
-            { href: "#rights", label: "03 / Rights & credit" },
-            { href: "#refunds", label: "04 / Cancellations & refunds" },
-        ],
-        recordLabel: "Terms of Service details",
-        paymentMethodsLabel: "Payment methods",
-        paymentMethods: [
-            { region: "INTERNATIONAL", methods: "PayPal · ARQ" },
-            { region: "COLOMBIA", methods: "Bancolombia · Bre-B · ARQ" },
-        ],
-        general: {
-            eyebrow: "REQUEST FILE",
-            heading: "GENERAL TERMS",
-            intro:
-                "By commissioning Navyri, you agree to these Terms of Service. All commissions are for personal use only. Navyri retains the copyright to the artwork.",
-            items: [
-                "Navyri may decline any request if it causes discomfort or cannot be completed to an appropriate standard.",
-                "Each commission includes 3–5 revisions depending on the scope of the requested changes.",
-                "Revisions are free during the sketch stage. After the sketch is approved, only minimal changes may be requested. Larger changes may require an additional fee.",
-                "Clients are responsible for providing clear references and accurate commission details before work begins. References may include visual examples, character details, poses, colors, written descriptions, or other relevant information. By submitting references or assets, the client confirms that they have permission to use them for the commission.",
-                "Major changes to the original request, including a new character, pose, concept, or commission type, may require a new quote, an additional fee, or a new commission slot.",
-                "Confidentiality must be requested and agreed upon before work begins.",
-                "If confidentiality is not requested before the commission starts, Navyri may share the artwork or process for portfolio, social media, promotional, or streaming purposes, including Twitch streams.",
-                "If a client is unavailable during the process, the commission may be paused until the required feedback or information is received. Delivery estimates may be adjusted accordingly.",
+        },
+        anime: {
+            title: "~ ANIME / MEDIA FILE ~",
+            subtitle: "personal favorites",
+            intro: "I love romance, coming-of-age stories, emotional drama, supernatural fantasy, darker magical-girl stories, psychological horror, mystery, and films that leave a feeling behind after they end.",
+        },
+        music: {
+            title: "~ MUSIC FREQUENCY ~",
+            subtitle: "on repeat",
+            intro: "My playlists move between pop, K-pop, J-pop, rock, songs in English, Spanish, Japanese, Korean, and French, plus the occasional corrido tumbado or reggaeton mood.",
+            playlistCode: "PLAYLIST SIGNAL / 07",
+            openInSpotify: "open in Spotify",
+            profileAction: "open Navyri's Spotify profile",
+        },
+        nowPlaying: {
+            title: "~ CURRENTLY / NOW PLAYING ~",
+            subtitle: "Spotify",
+        },
+        setup: {
+            title: "~ DESK / TECH SETUP ~",
+            subtitle: "upgraded by me",
+            laptopLabel: "main laptop",
+            laptopLines: [
+                "ASUS ROG Strix G16 (2023) · G614JI-AS94",
+                "Intel Core i9-13980HX · NVIDIA GeForce RTX 4070 Laptop GPU",
+                "64 GB DDR5 RAM — upgraded by me",
+            ],
+            hardwareLabel: "art & everyday hardware",
+            hardwareLines: [
+                "11-inch iPad Pro (2020) · Wacom Intuos CTL-480",
+                "BlackShark V2 Pro · Viper V3 Pro · GameSir Supernova",
             ],
         },
-        payment: {
-            eyebrow: "PAYMENT & DELIVERY FILE",
-            heading: "PAYMENT & DELIVERY",
-            intro:
-                "Payment details are shared privately only after the request, scope, final quote, availability/queue slot and payment method have been confirmed. Please do not send payment before receiving that confirmation.",
-            items: [
-                "Commissions priced at $30 USD or more require a minimum 50% deposit before work begins. This deposit is non-refundable once work has started.",
-                "Commissions priced below $30 USD require full payment before work begins.",
-                "The remaining balance for commissions with a deposit is due upon completion. Final files are sent after 100% of the agreed total has been paid.",
-                "Final delivery is digital and sent by email. The delivery email includes a .zip file and a Google Drive link.",
-                "The Google Drive link may be removed later due to storage limits. Clients are encouraged to download and save their files as soon as possible; the .zip file remains attached to the delivery email.",
-                "Rush requests and specific deadlines must be discussed before the commission is accepted. If the deadline is not realistically possible, Navyri may decline the request.",
-                "Approved rush orders or very short deadlines require an additional fee based on the request complexity and available turnaround time.",
-                "Any delivery date or turnaround estimate is provided in good faith and may change if the scope changes, the client delays feedback, unexpected circumstances arise, or academic responsibilities affect availability.",
+        links: {
+            title: "~ SIGNALS / FIND ME ~",
+            subtitle: "stay in touch",
+            groups: [
+                {
+                    heading: "watch & follow",
+                    items: [
+                        { label: "Twitch", value: "@navyri", href: "https://www.twitch.tv/navyri" },
+                        { label: "YouTube", value: "@navyri", href: "https://www.youtube.com/@navyri" },
+                        { label: "TikTok", value: "@navyri_", href: "https://www.tiktok.com/@navyri_" },
+                        { label: "Instagram", value: "@navyri__", href: "https://www.instagram.com/Navyri__" },
+                    ],
+                },
+                {
+                    heading: "community & commissions",
+                    items: [
+                        { label: "Discord", value: "join server", href: "https://discord.com/invite/Aee7t3w" },
+                        { label: "VGen", value: "commissions", href: "https://vgen.co/navyri" },
+                        { label: "Ko-fi", value: "support me", href: "https://ko-fi.com/navyri" },
+                        { label: "Contact", value: "email form", href: "/contact" },
+                    ],
+                },
+                {
+                    heading: "archive & personal",
+                    items: [
+                        { label: "Spotify", value: "music profile", href: "https://open.spotify.com/user/mary_san2005?nd=1&dlsi=371d8bcd5b7e468c" },
+                        { label: "GitHub", value: "@navyri", href: "https://github.com/navyri" },
+                        { label: "Collection", value: "Notion archive", href: "https://mary-collectors.notion.site/" },
+                    ],
+                },
+                {
+                    heading: "support & wishlists",
+                    items: [
+                        { label: "Throne", value: "wishlist", href: "https://throne.com/Navyri" },
+                        { label: "Amazon", value: "wishlist", href: "https://www.amazon.com/registries/gl/guest-view/3NPIY2UJVCCOB?ref_=cm_sw_r_cp_ud_ggr-subnav-share_VY7VXB4Z7XXSG1Q50F94" },
+                        { label: "PayPal", value: "support me", href: "https://www.paypal.com/paypalme/tinymiri05" },
+                    ],
+                },
             ],
-            noteBefore: "Questions about payment fees or the amount due should be resolved before payment is sent.",
-            noteLead: "For PayPal fee information, you can review",
-            noteLink: "this PayPal fee calculator",
-            noteAfter: ".",
-        },
-        rights: {
-            eyebrow: "USAGE FILE",
-            heading: "RIGHTS & CREDIT",
-            items: [
-                "Navyri retains the copyright and may use commissioned artwork for portfolio, social media and promotional purposes, unless confidentiality was agreed upon before work began.",
-                "Clients receive personal-use rights only. The artwork may be used for personal profiles, personal social media and other non-commercial personal purposes.",
-                "Commercial use, special licensing, or other business-related usage must be discussed and approved before work begins.",
-                "Commercial use requires an additional fee of at least 50% of the base commission price.",
-                "Source files, editable files, layered files and working files are not included by default. They are only available when explicitly agreed upon before work begins and require an additional fee of at least 50% of the base commission price. Availability depends on the commission type and file format.",
-                "Please provide visible credit and a link to Navyri when using the artwork online. Final delivery includes a credit panel and additional instructions for social media use.",
-            ],
-        },
-        refunds: {
-            eyebrow: "CANCELLATION FILE",
-            heading: "CANCELLATIONS & REFUNDS",
-            items: [
-                "Refunds are not issued once work on a commission has started.",
-                "A client may cancel before work begins and receive a refund for the payment made, excluding any PayPal fees incurred.",
-                "The 50% deposit for commissions priced at $30 USD or more is non-refundable once work has started.",
-            ],
-        },
-        aside: {
-            label: "NEED CLARIFICATION?",
-            text: "Ask any questions about scope, payment, deadlines, confidentiality, or usage rights before confirming your commission.",
-            action: "← back to commissions",
         },
     },
 

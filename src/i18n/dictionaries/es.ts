@@ -5,8 +5,7 @@ import type {
     ReplyMethod,
 } from "../options";
 
-// Copy used by both /terms and /about: in Spanish both pages read the same
-// because their only English differences are missing commas in the source text.
+// Copy used by /terms.
 const termsCopy = {
     code: "ARCHIVO DE COMISIÓN / T.O.S.",
     status: "LEE ANTES DE SOLICITAR",
@@ -428,8 +427,177 @@ export const es = {
 
     terms: termsCopy,
 
-    // /about currently mirrors /terms (uncommitted local change in the source tree).
-    about: termsCopy,
+    about: {
+        update: "entrada de archivo: agosto 2026",
+        title: "~ sobre navyri / archivo personal ~",
+        portrait: {
+            code: "RETRATO DE ARCHIVO / 01",
+            title: "retrato completo de navyri",
+            ratio: "cuerpo completo",
+            alt: "Avatar completo de VTuber de Navyri",
+        },
+        lead: "Hola, soy Navyri — VTuber colombiana, ilustradora autodidacta, coleccionista y estudiante de ingeniería de sistemas y computación.",
+        intro: [
+            "Llevo dibujando desde que tengo memoria. Creo sobre todo arte estilo anime y chibi, especialmente **emotes**, **badges**, **avatares**, **banners** y otros recursos personalizados para creadores y sus comunidades. No me limito a un solo estilo; me gusta aprender, experimentar y adaptar cada pieza a la personalidad que hay detrás.",
+            "Fuera del arte me encantan la **tecnología**, la **programación**, el **hardware** y hacer cosas con mis propias manos. Disfruto crear proyectos, trabajar con código, editar mis propios videos y convertir ideas pequeñas en algo real — ya sea un recurso digital, un accesorio hecho a mano o un proyecto nuevo del cual aprender.",
+            "También soy coleccionista de corazón. Mi colección empezó con los juguetes con los que crecí y que cuidé con esmero durante años. Lo que comenzó como algo personal se fue convirtiendo en una colección especial centrada en **My Little Pony generación 4**, **Monster High generación 1** y las tarjetas coleccionables de My Little Pony. Organizo parte de ella en Notion, donde también llevo el registro de mi lista de deseos y mis metas de colección.",
+            "Cuando no estoy dibujando ni estudiando, probablemente estoy viendo anime o K-dramas, intentando mejorar en un juego, trabajando en una manualidad, escuchando música o disfrutando del sueño. Este sitio es mi pequeño rincón de internet: un lugar para comisiones, proyectos, coleccionables, creaciones hechas a mano y todo lo que me gusta compartir.",
+        ],
+        secondaryPortrait: {
+            code: "ARCHIVO DE AVATAR / 02",
+            title: "retrato de Navyri",
+            ratio: "retrato",
+            alt: "Retrato secundario del avatar de VTuber de Navyri",
+        },
+        sideNote: {
+            label: "archivo personal",
+            text: "arte · juegos · tech · colección · cosas hechas a mano",
+        },
+        quickFile: {
+            label: "ficha rápida",
+            details: [
+                { term: "nombre", description: "Navyri", accent: false },
+                { term: "ubicación", description: "Colombia", accent: false },
+                { term: "pronombres", description: "ella", accent: false },
+                { term: "tipo", description: "INTP", accent: false },
+                { term: "señal", description: "comisiones abiertas", accent: true },
+            ],
+        },
+        slots: {
+            process: { code: "CAPTURA DE PROCESO / 03", title: "proceso de arte / espacio de trabajo" },
+            collection: { code: "CAPTURA DE COLECCIÓN / 04", title: "figuras / cartas / archivo" },
+            game: { code: "ARCHIVO DE JUEGOS / 05", title: "captura o gif de juego" },
+            media: { code: "TIRA DE MEDIOS / 06", title: "anime / película / tira de medios" },
+        },
+        pending: {
+            title: "IMAGEN PENDIENTE",
+            note: "próximamente",
+        },
+        artistNotes: {
+            title: "~ NOTAS DE LA ARTISTA ~",
+            subtitle: "digital + hecho a mano",
+            paragraphs: [
+                "Creo sobre todo arte estilo anime y chibi, especialmente emotes, badges, avatares, banners y recursos personalizados para creadores y sus comunidades. No me limito a un estilo fijo; me gusta aprender, experimentar y adaptar cada pieza a la persona, el ánimo y la historia que hay detrás.",
+                "Mis herramientas de arte actuales son Procreate en mi iPad Pro de 11 pulgadas, Paint Tool SAI, Clip Studio Paint y un Wacom Intuos CTL-480 del 2013 bien querido.",
+            ],
+            action: "explorar comisiones",
+        },
+        collectionArchive: {
+            title: "~ ARCHIVO DE COLECCIÓN ~",
+            subtitle: "cuidado con esmero",
+            paragraphs: [
+                "Siempre fui coleccionista de corazón. La base de mi colección está hecha de los juguetes con los que crecí y que cuidé con esmero durante los años. Con el tiempo se convirtieron en parte de un archivo personal centrado en **My Little Pony generación 4**, **Monster High generación 1** y las tarjetas coleccionables de My Little Pony.",
+                "Mantengo parte de mi colección y mi lista de deseos organizadas en Notion, donde puedo documentar las piezas, los recuerdos y las metas que importan para mí.",
+            ],
+            action: "ver archivo de colección y lista de deseos",
+        },
+        likes: {
+            title: "~ COSAS QUE ME GUSTAN ~",
+            subtitle: "señales habituales",
+            tags: [
+                "anime",
+                "juegos de terror",
+                "soulslikes",
+                "tecnología",
+                "hardware",
+                "coleccionar",
+                "manualidades",
+                "edición de video",
+                "programación",
+                "comida italiana",
+            ],
+        },
+        games: {
+            title: "~ ARCHIVO DE JUEGOS ~",
+            steamLink: "biblioteca de Steam",
+            intro: "Me gustan el terror, las historias psicológicas, los soulslikes, los juegos cooperativos y los mundos raros donde es fácil perderse un rato.",
+            favorite: {
+                label: "juegos que me gustan",
+                note: "juegos que he jugado y guardo cerca de mi corazón.",
+            },
+            wantToPlay: {
+                label: "quiero jugar",
+                note: "ya están en mi biblioteca — esperando el momento indicado.",
+                empty: "cargando el siguiente archivo de guardado...",
+            },
+            wishlist: {
+                label: "lista de deseos",
+                note: "juegos que todavía no tengo, pero que espero jugar algún día.",
+            },
+        },
+        anime: {
+            title: "~ ARCHIVO DE ANIME / MEDIOS ~",
+            subtitle: "favoritos personales",
+            intro: "Me gustan el romance, las historias de crecimiento, el drama emocional, la fantasía sobrenatural, las historias más oscuras de magical girls, el terror psicológico, el misterio y las películas que dejan una sensación tras terminar.",
+        },
+        music: {
+            title: "~ FRECUENCIA MUSICAL ~",
+            subtitle: "en repetición",
+            intro: "Mis playlists se mueven entre pop, K-pop, J-pop, rock, canciones en inglés, español, japonés, coreano y francés, más algún corrido tumbado o reggaetón de vez en cuando.",
+            playlistCode: "SEÑAL DE PLAYLIST / 07",
+            openInSpotify: "abrir en Spotify",
+            profileAction: "abrir el perfil de Spotify de Navyri",
+        },
+        nowPlaying: {
+            title: "~ AHORA MISMO / SUENA AHORA ~",
+            subtitle: "Spotify",
+        },
+        setup: {
+            title: "~ SETUP / TECH DE ESCRITORIO ~",
+            subtitle: "mejorado por mí",
+            laptopLabel: "laptop principal",
+            laptopLines: [
+                "ASUS ROG Strix G16 (2023) · G614JI-AS94",
+                "Intel Core i9-13980HX · NVIDIA GeForce RTX 4070 Laptop GPU",
+                "64 GB de RAM DDR5 — mejorada por mí",
+            ],
+            hardwareLabel: "hardware de arte y del diario",
+            hardwareLines: [
+                "iPad Pro de 11 pulgadas (2020) · Wacom Intuos CTL-480",
+                "BlackShark V2 Pro · Viper V3 Pro · GameSir Supernova",
+            ],
+        },
+        links: {
+            title: "~ SEÑALES / ENCUÉNTRAME ~",
+            subtitle: "sigamos en contacto",
+            groups: [
+                {
+                    heading: "ver y seguir",
+                    items: [
+                        { label: "Twitch", value: "@navyri", href: "https://www.twitch.tv/navyri" },
+                        { label: "YouTube", value: "@navyri", href: "https://www.youtube.com/@navyri" },
+                        { label: "TikTok", value: "@navyri_", href: "https://www.tiktok.com/@navyri_" },
+                        { label: "Instagram", value: "@navyri__", href: "https://www.instagram.com/Navyri__" },
+                    ],
+                },
+                {
+                    heading: "comunidad y comisiones",
+                    items: [
+                        { label: "Discord", value: "unirme al servidor", href: "https://discord.com/invite/Aee7t3w" },
+                        { label: "VGen", value: "comisiones", href: "https://vgen.co/navyri" },
+                        { label: "Ko-fi", value: "apóyame", href: "https://ko-fi.com/navyri" },
+                        { label: "Contacto", value: "formulario de contacto", href: "/contact" },
+                    ],
+                },
+                {
+                    heading: "archivo y personal",
+                    items: [
+                        { label: "Spotify", value: "perfil de música", href: "https://open.spotify.com/user/mary_san2005?nd=1&dlsi=371d8bcd5b7e468c" },
+                        { label: "GitHub", value: "@navyri", href: "https://github.com/navyri" },
+                        { label: "Colección", value: "archivo en Notion", href: "https://mary-collectors.notion.site/" },
+                    ],
+                },
+                {
+                    heading: "apoyo y listas de deseos",
+                    items: [
+                        { label: "Throne", value: "lista de deseos", href: "https://throne.com/Navyri" },
+                        { label: "Amazon", value: "lista de deseos", href: "https://www.amazon.com/registries/gl/guest-view/3NPIY2UJVCCOB?ref_=cm_sw_r_cp_ud_ggr-subnav-share_VY7VXB4Z7XXSG1Q50F94" },
+                        { label: "PayPal", value: "apóyame", href: "https://www.paypal.com/paypalme/tinymiri05" },
+                    ],
+                },
+            ],
+        },
+    },
 
     contact: {
         channelsLabel: "Opciones de contacto",

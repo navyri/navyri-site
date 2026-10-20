@@ -1,8 +1,8 @@
-import TermsView from "@/views/TermsView";
+import AboutView from "@/views/AboutView";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export default function AboutPage() {
     const t = getDictionary("en");
 
-    return <TermsView copy={t.about} locale="en" />;
+    return <AboutView copy={t.about} locale="en" />;
 }
