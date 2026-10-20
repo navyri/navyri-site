@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import { getDictionary } from "@/i18n/dictionaries";
+import { switchLocalePath, type Locale } from "@/i18n/config";
+import { useLocale } from "@/i18n/useLocale";
 
 type Theme = "dark" | "light";
-type Locale = "en" | "es";
 
 const DEFAULT_THEME: Theme = "dark";
-const DEFAULT_LOCALE: Locale = "en";
 
 function getStoredTheme(): Theme {
     const storedTheme = window.localStorage.getItem("navyri-theme");
@@ -16,25 +18,19 @@ function getStoredTheme(): Theme {
         : DEFAULT_THEME;
 }
 
-function getStoredLocale(): Locale {
-    const storedLocale = window.localStorage.getItem("navyri-locale");
-
-    return storedLocale === "en" || storedLocale === "es"
-        ? storedLocale
-        : DEFAULT_LOCALE;
-}
-
 export default function SitePreferences() {
+    const router = useRouter();
+    const pathname = usePathname() ?? "/";
+    const locale = useLocale();
+    const t = getDictionary(locale);
+
     const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
-    const [locale, setLocale] = useState<Locale>(DEFAULT_LOCALE);
 
     useEffect(() => {
         const savedTheme = getStoredTheme();
-        const savedLocale = getStoredLocale();
 
         queueMicrotask(() => {
             setTheme(savedTheme);
-            setLocale(savedLocale);
             document.documentElement.dataset.theme = savedTheme;
         });
     }, []);
@@ -46,13 +42,24 @@ export default function SitePreferences() {
     }
 
     function changeLocale(nextLocale: Locale) {
-        setLocale(nextLocale);
+        if (nextLocale === locale) {
+            return;
+        }
+
         window.localStorage.setItem("navyri-locale", nextLocale);
+        document.documentElement.lang = nextLocale;
+        router.push(switchLocalePath(pathname, nextLocale));
     }
 
     return (
-        <div className="site-preferences" aria-label="Site preferences">
-            <div className="locale-switch" aria-label="Language selector">
+        <div
+            className="site-preferences"
+            aria-label={t.shell.preferences.label}
+        >
+            <div
+                className="locale-switch"
+                aria-label={t.shell.preferences.languageLabel}
+            >
                 <span
                     className={`locale-switch__indicator locale-switch__indicator--${locale}`}
                     aria-hidden="true"
@@ -84,10 +91,14 @@ export default function SitePreferences() {
                 type="button"
                 onClick={() => changeTheme(theme === "dark" ? "light" : "dark")}
                 aria-label={
-                    theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+                    theme === "dark"
+                        ? t.shell.preferences.themeToLight
+                        : t.shell.preferences.themeToDark
                 }
                 title={
-                    theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+                    theme === "dark"
+                        ? t.shell.preferences.themeToLight
+                        : t.shell.preferences.themeToDark
                 }
             >
                 <span

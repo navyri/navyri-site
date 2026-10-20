@@ -1,11 +1,8 @@
 "use client";
 
-import {
-    useEffect,
-    useState,
-} from "react";
-
-const weekdayLabels = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+import { useEffect, useState } from "react";
+import { getDictionary } from "@/i18n/dictionaries";
+import { useLocale } from "@/i18n/useLocale";
 
 type ScheduleData = {
     year: number;
@@ -43,56 +40,70 @@ function getMonthCode(month: number) {
     return String(month + 1).padStart(2, "0");
 }
 
+function SchedulePlaceholder() {
+    const t = getDictionary(useLocale()).contactSchedule;
+
+    return (
+        <section className="contact-schedule" aria-hidden="true">
+            <div className="contact-schedule__titlebar">
+                <span>{t.titlebar}</span>
+                <span>{t.loading}</span>
+            </div>
+
+            <div className="contact-schedule__body">
+                <div className="contact-schedule__weekdays">
+                    {t.weekdays.map((day) => (
+                        <span key={day}>{day}</span>
+                    ))}
+                </div>
+
+                <div className="contact-schedule__days">
+                    {Array.from({ length: 35 }, (_, index) => (
+                        <span className="contact-schedule__day" key={index} />
+                    ))}
+                </div>
+            </div>
+
+            <div className="contact-schedule__footer">
+                <span>{t.footerLabel}</span>
+                <strong>{t.footerValue}</strong>
+            </div>
+        </section>
+    );
+}
+
 export default function ContactSchedule() {
-    const [schedule, setSchedule] = useState<ScheduleData | null>(null);
+    const t = getDictionary(useLocale()).contactSchedule;
+    const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
-        setSchedule(getCurrentScheduleData());
+        const animationFrame = window.requestAnimationFrame(() => {
+            setIsMounted(true);
+        });
+
+        return () => {
+            window.cancelAnimationFrame(animationFrame);
+        };
     }, []);
 
-    if (!schedule) {
-        return (
-            <section className="contact-schedule" aria-hidden="true">
-                <div className="contact-schedule__titlebar">
-                    <span>SCHEDULE FILE</span>
-                    <span>LOADING</span>
-                </div>
-
-                <div className="contact-schedule__body">
-                    <div className="contact-schedule__weekdays">
-                        {weekdayLabels.map((day) => (
-                            <span key={day}>{day}</span>
-                        ))}
-                    </div>
-
-                    <div className="contact-schedule__days">
-                        {Array.from({ length: 35 }, (_, index) => (
-                            <span className="contact-schedule__day" key={index} />
-                        ))}
-                    </div>
-                </div>
-
-                <div className="contact-schedule__footer">
-                    <span>DEADLINE STATUS</span>
-                    <strong>FLEXIBLE</strong>
-                </div>
-            </section>
-        );
+    if (!isMounted) {
+        return <SchedulePlaceholder />;
     }
 
+    const schedule = getCurrentScheduleData();
     const calendarDays = getCalendarDays(schedule.year, schedule.month);
     const scheduleCode = `${schedule.year}.${getMonthCode(schedule.month)}`;
 
     return (
         <section className="contact-schedule" aria-hidden="true">
             <div className="contact-schedule__titlebar">
-                <span>SCHEDULE FILE</span>
+                <span>{t.titlebar}</span>
                 <span>{scheduleCode}</span>
             </div>
 
             <div className="contact-schedule__body">
                 <div className="contact-schedule__weekdays">
-                    {weekdayLabels.map((day) => (
+                    {t.weekdays.map((day) => (
                         <span key={day}>{day}</span>
                     ))}
                 </div>
@@ -114,8 +125,8 @@ export default function ContactSchedule() {
             </div>
 
             <div className="contact-schedule__footer">
-                <span>DEADLINE STATUS</span>
-                <strong>FLEXIBLE</strong>
+                <span>{t.footerLabel}</span>
+                <strong>{t.footerValue}</strong>
             </div>
         </section>
     );

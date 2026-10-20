@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { getDictionary } from "@/i18n/dictionaries";
+import { useLocale } from "@/i18n/useLocale";
 
 type NowPlayingData = {
     isPlaying: boolean;
@@ -24,6 +26,8 @@ const EMPTY_TRACK: NowPlayingData = {
 };
 
 export default function NowPlaying() {
+    const copy = getDictionary(useLocale()).widgets.spotify;
+
     const [track, setTrack] = useState<NowPlayingData>(EMPTY_TRACK);
     const [isLoading, setIsLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -88,30 +92,30 @@ export default function NowPlaying() {
     const hasTrack = track.isTrack && !errorMessage;
 
     const statusText = isLoading
-        ? "checking signal..."
+        ? copy.checking
         : errorMessage
-            ? "signal error"
+            ? copy.error
             : track.isPlaying
-                ? "listening now"
+                ? copy.listening
                 : track.isTrack
-                    ? "paused"
-                    : "standby mode";
+                    ? copy.paused
+                    : copy.standby;
 
     const trackTitle = isLoading
-        ? "Loading music..."
+        ? copy.loadingTitle
         : errorMessage
-            ? "Could not load Spotify"
+            ? copy.errorTitle
             : hasTrack
                 ? track.title
-                : "No transmission detected";
+                : copy.noTrack;
 
     const artistText = isLoading
-        ? "Connecting to Spotify..."
+        ? copy.loadingArtist
         : errorMessage
-            ? "Spotify could not be reached"
+            ? copy.errorArtist
             : hasTrack
                 ? `${track.artist}${track.album ? ` · ${track.album}` : ""}`
-                : "The next track will appear here";
+                : copy.idleArtist;
 
     useEffect(() => {
         function updateScrollDistance() {
@@ -207,7 +211,10 @@ export default function NowPlaying() {
             href={track.songUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label={`Open ${track.title ?? "this track"} in Spotify`}
+            aria-label={copy.openLabel.replace(
+                "{title}",
+                track.title ?? copy.thisTrack,
+            )}
         >
             {player}
         </a>

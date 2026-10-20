@@ -7,14 +7,14 @@ import {
     useRef,
     useState,
 } from "react";
+import { getDictionary } from "@/i18n/dictionaries";
+import { useLocale } from "@/i18n/useLocale";
 
 type DeadlineCalendarProps = {
     name: string;
     value: string;
     onChange: (value: string) => void;
 };
-
-const weekdayLabels = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
 function createDateKey(date: Date) {
     const year = date.getFullYear();
@@ -30,6 +30,10 @@ function createLocalDate(value: string) {
     return new Date(year, month - 1, day);
 }
 
+function getFirstDayOfMonth(date: Date) {
+    return new Date(date.getFullYear(), date.getMonth(), 1);
+}
+
 function isSameDay(first: Date, second: Date) {
     return (
         first.getFullYear() === second.getFullYear() &&
@@ -38,23 +42,31 @@ function isSameDay(first: Date, second: Date) {
     );
 }
 
-function getMonthLabel(date: Date) {
-    return new Intl.DateTimeFormat("en-US", {
+function getMonthLabel(date: Date, intlLocale: string) {
+    return new Intl.DateTimeFormat(intlLocale, {
         month: "short",
         year: "numeric",
-    }).format(date).toUpperCase();
+    })
+        .format(date)
+        .toUpperCase();
 }
 
-function getSelectedDateLabel(value: string) {
+function getSelectedDateLabel(
+    value: string,
+    intlLocale: string,
+    emptyLabel: string,
+) {
     if (!value) {
-        return "SELECT A DATE";
+        return emptyLabel;
     }
 
-    return new Intl.DateTimeFormat("en-US", {
+    return new Intl.DateTimeFormat(intlLocale, {
         month: "short",
         day: "2-digit",
         year: "numeric",
-    }).format(createLocalDate(value)).toUpperCase();
+    })
+        .format(createLocalDate(value))
+        .toUpperCase();
 }
 
 export default function DeadlineCalendar({
@@ -62,8 +74,12 @@ export default function DeadlineCalendar({
     value,
     onChange,
 }: DeadlineCalendarProps) {
+    const locale = useLocale();
+    const t = getDictionary(locale).calendar;
+
     const pickerRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
+
     const today = useMemo(() => {
         const currentDate = new Date();
 
@@ -75,27 +91,14 @@ export default function DeadlineCalendar({
     }, []);
 
     const [isOpen, setIsOpen] = useState(false);
+
     const [visibleMonth, setVisibleMonth] = useState(() => {
         if (value) {
-            const selectedDate = createLocalDate(value);
-
-            return new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+            return getFirstDayOfMonth(createLocalDate(value));
         }
 
-        return new Date(today.getFullYear(), today.getMonth(), 1);
+        return getFirstDayOfMonth(today);
     });
-
-    useEffect(() => {
-        if (!value) {
-            return;
-        }
-
-        const selectedDate = createLocalDate(value);
-
-        setVisibleMonth(
-            new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1),
-        );
-    }, [value]);
 
     useEffect(() => {
         if (!isOpen) {
@@ -148,7 +151,8 @@ export default function DeadlineCalendar({
         return days;
     }, [visibleMonth]);
 
-    const minimumMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const minimumMonth = getFirstDayOfMonth(today);
+
     const isCurrentMinimumMonth =
         visibleMonth.getFullYear() === minimumMonth.getFullYear() &&
         visibleMonth.getMonth() === minimumMonth.getMonth();
@@ -179,16 +183,36 @@ export default function DeadlineCalendar({
         );
     }
 
+    function openCalendar() {
+        if (value) {
+            setVisibleMonth(getFirstDayOfMonth(createLocalDate(value)));
+        }
+
+        setIsOpen(true);
+    }
+
+    function handleTriggerClick() {
+        if (isOpen) {
+            setIsOpen(false);
+            return;
+        }
+
+        openCalendar();
+    }
+
     function handleTriggerKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
         if (event.key !== "ArrowDown" && event.key !== "Enter" && event.key !== " ") {
             return;
         }
 
         event.preventDefault();
-        setIsOpen(true);
+        openCalendar();
     }
 
     function handleDateSelection(dateKey: string) {
+        const selectedDate = createLocalDate(dateKey);
+
+        setVisibleMonth(getFirstDayOfMonth(selectedDate));
         onChange(dateKey);
         setIsOpen(false);
 
@@ -205,34 +229,37 @@ export default function DeadlineCalendar({
                 aria-controls="deadline-calendar-popup"
                 aria-expanded={isOpen}
                 aria-haspopup="dialog"
-                className={`contact-calendar-picker__trigger ${isOpen ? "contact-calendar-picker__trigger--open" : ""
-                    }`}
+                className={`contact-calendar-picker__trigger ${
+                    isOpen ? "contact-calendar-picker__trigger--open" : ""
+                }`}
                 ref={triggerRef}
                 type="button"
-                onClick={() => setIsOpen((currentState) => !currentState)}
+                onClick={handleTriggerClick}
                 onKeyDown={handleTriggerKeyDown}
             >
-                <span>{getSelectedDateLabel(value)}</span>
+                <span>
+                    {getSelectedDateLabel(value, t.intlLocale, t.selectDate)}
+                </span>
                 <span aria-hidden="true">⌄</span>
             </button>
 
             {isOpen && (
                 <div
-                    aria-label="Requested date calendar"
+                    aria-label={t.dialogLabel}
                     aria-modal="false"
                     className="contact-calendar"
                     id="deadline-calendar-popup"
                     role="dialog"
                 >
                     <div className="contact-calendar__titlebar">
-                        <span>REQUESTED DATE</span>
-                        <span>{value ? "DATE SELECTED" : "SELECT A DATE"}</span>
+                        <span>{t.requestedDate}</span>
+                        <span>{value ? t.selected : t.selectDate}</span>
                     </div>
 
                     <div className="contact-calendar__body">
                         <div className="contact-calendar__navigation">
                             <button
-                                aria-label="Previous month"
+                                aria-label={t.previousMonth}
                                 className="contact-calendar__month-button"
                                 disabled={isCurrentMinimumMonth}
                                 type="button"
@@ -241,10 +268,10 @@ export default function DeadlineCalendar({
                                 ←
                             </button>
 
-                            <strong>{getMonthLabel(visibleMonth)}</strong>
+                            <strong>{getMonthLabel(visibleMonth, t.intlLocale)}</strong>
 
                             <button
-                                aria-label="Next month"
+                                aria-label={t.nextMonth}
                                 className="contact-calendar__month-button"
                                 type="button"
                                 onClick={goToNextMonth}
@@ -253,8 +280,11 @@ export default function DeadlineCalendar({
                             </button>
                         </div>
 
-                        <div className="contact-calendar__weekdays" aria-hidden="true">
-                            {weekdayLabels.map((day) => (
+                        <div
+                            className="contact-calendar__weekdays"
+                            aria-hidden="true"
+                        >
+                            {t.weekdays.map((day) => (
                                 <span key={day}>{day}</span>
                             ))}
                         </div>
@@ -278,17 +308,28 @@ export default function DeadlineCalendar({
 
                                 return (
                                     <button
-                                        aria-label={new Intl.DateTimeFormat("en-US", {
-                                            dateStyle: "full",
-                                        }).format(date)}
+                                        aria-label={new Intl.DateTimeFormat(
+                                            t.intlLocale,
+                                            {
+                                                dateStyle: "full",
+                                            },
+                                        ).format(date)}
                                         aria-pressed={isSelected}
-                                        className={`contact-calendar__day ${isToday ? "contact-calendar__day--today" : ""
-                                            } ${isSelected ? "contact-calendar__day--selected" : ""
-                                            }`}
+                                        className={`contact-calendar__day ${
+                                            isToday
+                                                ? "contact-calendar__day--today"
+                                                : ""
+                                        } ${
+                                            isSelected
+                                                ? "contact-calendar__day--selected"
+                                                : ""
+                                        }`}
                                         disabled={isPastDate}
                                         key={dateKey}
                                         type="button"
-                                        onClick={() => handleDateSelection(dateKey)}
+                                        onClick={() =>
+                                            handleDateSelection(dateKey)
+                                        }
                                     >
                                         {date.getDate()}
                                     </button>
@@ -298,8 +339,10 @@ export default function DeadlineCalendar({
                     </div>
 
                     <div className="contact-calendar__footer">
-                        <span>SELECTED DATE</span>
-                        <strong>{getSelectedDateLabel(value)}</strong>
+                        <span>{t.selectedDate}</span>
+                        <strong>
+                            {getSelectedDateLabel(value, t.intlLocale, t.selectDate)}
+                        </strong>
                     </div>
                 </div>
             )}

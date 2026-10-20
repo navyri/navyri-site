@@ -5,6 +5,8 @@ import {
     useEffect,
     useState,
 } from "react";
+import { getDictionary } from "@/i18n/dictionaries";
+import { useLocale } from "@/i18n/useLocale";
 
 type TimelineIndexProps = {
     years: number[];
@@ -130,7 +132,7 @@ export default function TimelineIndex({
     return (
         <nav className="portfolio-timeline-index" aria-label={label}>
             <span className="portfolio-timeline-index__label">
-                TIMELINE INDEX
+                {getDictionary(useLocale()).portfolio.folder.timelineIndex}
             </span>
 
             <div className="portfolio-timeline-index__years">

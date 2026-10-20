@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getDictionary } from "@/i18n/dictionaries";
+import { useLocale } from "@/i18n/useLocale";
 
 type VisitsResponse = {
     visits: number | null;
@@ -52,7 +54,10 @@ export default function VisitorCounter() {
             }).format(visits);
 
     return (
-        <output className="visitor-counter__value" aria-label="Total site visits">
+        <output
+            className="visitor-counter__value"
+            aria-label={getDictionary(useLocale()).widgets.visits.label}
+        >
             {value}
         </output>
     );

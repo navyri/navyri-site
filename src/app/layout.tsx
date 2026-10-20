@@ -1,14 +1,59 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
-import SiteNavigation from "@/components/SiteNavigation";
-import SitePreferences from "@/components/SitePreferences";
+import SiteChrome from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Navyri",
   description: "Navyri — VTuber, artist, collector, and creator.",
 };
+
+/**
+ * Runs before the body is parsed: remembers the language choice, redirects
+ * to /es the very first time the browser prefers Spanish, and keeps
+ * <html lang> in sync with the URL on every load.
+ */
+const localeBootScript = `(function () {
+  try {
+    var path = location.pathname;
+    var isEs = path === "/es" || path.indexOf("/es/") === 0;
+    var stored = null;
+
+    try {
+      stored = window.localStorage.getItem("navyri-locale");
+    } catch (storageError) {}
+
+    if (stored !== "en" && stored !== "es") {
+      var languages = [];
+
+      if (navigator.languages && navigator.languages.length) {
+        languages = Array.prototype.slice.call(navigator.languages);
+      } else if (navigator.language) {
+        languages = [navigator.language];
+      }
+
+      var prefersEs = languages.some(function (language) {
+        return String(language || "").toLowerCase().indexOf("es") === 0;
+      });
+
+      var detected = prefersEs ? "es" : "en";
+
+      try {
+        window.localStorage.setItem("navyri-locale", detected);
+      } catch (storageError) {}
+
+      if (detected === "es" && !isEs) {
+        var cleanPath = path === "/" ? "/" : path.replace(/\\/+$/, "");
+        var target = cleanPath === "/" ? "/es" : "/es" + cleanPath;
+
+        location.replace(target + location.search + location.hash);
+        return;
+      }
+    }
+
+    document.documentElement.lang = isEs ? "es" : "en";
+  } catch (error) {}
+})();`;
 
 export default function RootLayout({
   children,
@@ -16,59 +61,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
-        <div className="site-background">
-          <div className="site-shell">
-            <header className="site-header">
-              <div className="site-banner">
-                <span className="site-banner__spark site-banner__spark--one" />
-                <span className="site-banner__spark site-banner__spark--two" />
-                <span className="site-banner__spark site-banner__spark--three" />
+        <script
+          dangerouslySetInnerHTML={{ __html: localeBootScript }}
+        />
 
-                <Image
-                  className="site-banner__logo"
-                  src="/images/brand/navyri-logo.png"
-                  alt="Navyri"
-                  width={320}
-                  height={128}
-                  priority
-                />
-
-                <p className="site-banner__tagline">
-                  dark vtuber · artist · creator · collector
-                </p>
-              </div>
-
-              <div className="site-toolbar">
-                <span className="site-toolbar__label">NAVYRI.NET</span>
-
-                <SitePreferences />
-              </div>
-
-              <SiteNavigation />
-            </header>
-
-            <div className="site-content">{children}</div>
-
-            <footer className="site-footer">
-              <div className="site-footer__identity">
-                <span className="site-footer__title">
-                  NAVYRI&apos;S PERSONAL ARCHIVE
-                </span>
-
-                <span className="site-footer__subtitle">
-                  · keep creating, keep collecting
-                </span>
-              </div>
-
-              <div className="site-footer__signal">
-                <span>TRANSMISSION LOG: ONLINE</span>
-                <span> © {new Date().getFullYear()} Navyri</span>
-              </div>
-            </footer>
-          </div>
-        </div>
+        <SiteChrome>{children}</SiteChrome>
 
         <Analytics />
       </body>

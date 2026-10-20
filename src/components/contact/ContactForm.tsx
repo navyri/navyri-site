@@ -1,62 +1,17 @@
 "use client";
 
-import {
-    FormEvent,
-    useMemo,
-    useState,
-} from "react";
+import { FormEvent, useState } from "react";
 import DeadlineCalendar from "./DeadlineCalendar";
-
-const commissionTypes = [
-    "Static emotes",
-    "Animated emotes",
-    "Normal badges",
-    "Pixel badges",
-    "Normal profile picture / icon",
-    "Pixel profile picture / icon",
-    "Normal PNGTuber",
-    "Pixel PNGTuber",
-    "YCH emotes",
-    "Banner",
-    "Stream overlay",
-    "Stream panel",
-    "Stream alert",
-    "Character illustration",
-    "Chibi illustration",
-    "Custom request",
-    "Other",
-];
-
-const replyMethods = [
-    "Email",
-    "Discord",
-    "X (Twitter)",
-    "Instagram",
-    "TikTok",
-    "Ko-fi",
-    "VGen",
-    "Other",
-];
-
-const budgetRanges = [
-    "I’m not sure yet",
-    "Under $15 USD",
-    "$15–$30 USD",
-    "$30–$50 USD",
-    "$50–$75 USD",
-    "$75–$100 USD",
-    "$100+ USD",
-    "Custom budget",
-];
-
-const deadlineOptions = [
-    "I don’t have a deadline in mind",
-    "Within 1 week",
-    "Within 2 weeks",
-    "Within 1 month",
-    "More than 1 month from now",
-    "I have a specific date",
-];
+import {
+    budgetRangeValues,
+    commissionTypeValues,
+    deadlineOptionValues,
+    replyMethodValues,
+    type ReplyMethod,
+} from "@/i18n/options";
+import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { localizePath } from "@/i18n/config";
+import { useLocale } from "@/i18n/useLocale";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -78,34 +33,32 @@ type ValidationError = {
     message: string;
 };
 
-function getContactFieldLabel(replyMethod: string) {
-    const labels: Record<string, string> = {
-        Email: "Email address",
-        Discord: "Discord username",
-        "X (Twitter)": "X username or profile link",
-        Instagram: "Instagram username or profile link",
-        TikTok: "TikTok username or profile link",
-        "Ko-fi": "Ko-fi username or profile link",
-        VGen: "VGen username or profile link",
-        Other: "Contact details",
-    };
+type ContactFormCopy = Dictionary["contactForm"];
 
-    return labels[replyMethod] ?? "Contact handle or address";
+function getContactFieldLabel(replyMethod: string, copy: ContactFormCopy) {
+    if (replyMethod) {
+        const label =
+            copy.contactFieldLabels[replyMethod as ReplyMethod] ?? undefined;
+
+        if (label) {
+            return label;
+        }
+    }
+
+    return copy.fields.contactDetailDefault;
 }
 
-function getContactPlaceholder(replyMethod: string) {
-    const placeholders: Record<string, string> = {
-        Email: "name@example.com",
-        Discord: "username",
-        "X (Twitter)": "@username or x.com/username",
-        Instagram: "@username or instagram.com/username",
-        TikTok: "@username or tiktok.com/@username",
-        "Ko-fi": "ko-fi.com/username",
-        VGen: "vgen.co/username",
-        Other: "Please specify your preferred contact method",
-    };
+function getContactPlaceholder(replyMethod: string, copy: ContactFormCopy) {
+    if (replyMethod) {
+        const placeholder =
+            copy.contactPlaceholders[replyMethod as ReplyMethod] ?? undefined;
 
-    return placeholders[replyMethod] ?? "@username, email address, or profile URL";
+        if (placeholder) {
+            return placeholder;
+        }
+    }
+
+    return copy.placeholders.contactDetailFallback;
 }
 
 function getValue(formData: FormData, key: string) {
@@ -114,7 +67,10 @@ function getValue(formData: FormData, key: string) {
     return typeof value === "string" ? value.trim() : "";
 }
 
-function getFormError(formData: FormData): ValidationError | null {
+function getFormError(
+    formData: FormData,
+    copy: ContactFormCopy,
+): ValidationError | null {
     const name = getValue(formData, "name");
     const replyMethod = getValue(formData, "replyMethod");
     const contactDetail = getValue(formData, "contactDetail");
@@ -130,21 +86,21 @@ function getFormError(formData: FormData): ValidationError | null {
     if (!name) {
         return {
             field: "name",
-            message: "Please enter your name or alias.",
+            message: copy.messages.name,
         };
     }
 
     if (!replyMethod) {
         return {
             field: "replyMethod",
-            message: "Select your preferred reply method.",
+            message: copy.messages.replyMethod,
         };
     }
 
     if (!contactDetail) {
         return {
             field: "contactDetail",
-            message: "Provide a valid way for Navyri to contact you.",
+            message: copy.messages.contactDetail,
         };
     }
 
@@ -154,50 +110,49 @@ function getFormError(formData: FormData): ValidationError | null {
     ) {
         return {
             field: "contactDetail",
-            message: "Enter a valid email address for your reply method.",
+            message: copy.messages.email,
         };
     }
 
     if (!commissionType) {
         return {
             field: "commissionType",
-            message: "Select the commission type you are interested in.",
+            message: copy.messages.commissionType,
         };
     }
 
     if (commissionType === "Other" && !otherCommissionType) {
         return {
             field: "otherCommissionType",
-            message: "Describe the commission type you need.",
+            message: copy.messages.otherCommissionType,
         };
     }
 
     if (!budgetRange) {
         return {
             field: "budgetRange",
-            message: "Select a budget range or choose “I’m not sure yet.”",
+            message: copy.messages.budgetRange,
         };
     }
 
     if (budgetRange === "Custom budget" && !customBudget) {
         return {
             field: "customBudget",
-            message: "Enter the budget you have in mind.",
+            message: copy.messages.customBudget,
         };
     }
 
     if (!deadline) {
         return {
             field: "deadline",
-            message:
-                "Select a deadline option or choose “I don’t have a deadline in mind.”",
+            message: copy.messages.deadline,
         };
     }
 
     if (deadline === "I have a specific date" && !specificDeadline) {
         return {
             field: "specificDeadline",
-            message: "Select the requested deadline date.",
+            message: copy.messages.specificDeadlineEmpty,
         };
     }
 
@@ -214,7 +169,7 @@ function getFormError(formData: FormData): ValidationError | null {
         if (selectedDate < today) {
             return {
                 field: "specificDeadline",
-                message: "Choose today or a future date for your requested deadline.",
+                message: copy.messages.specificDeadlinePast,
             };
         }
     }
@@ -222,14 +177,14 @@ function getFormError(formData: FormData): ValidationError | null {
     if (!details) {
         return {
             field: "details",
-            message: "Tell me a little about your commission idea.",
+            message: copy.messages.details,
         };
     }
 
     if (!termsAccepted) {
         return {
             field: "termsAccepted",
-            message: "Read and accept the Terms of Service to send your request.",
+            message: copy.messages.terms,
         };
     }
 
@@ -264,6 +219,9 @@ function scrollToField(fieldName: FieldName) {
 }
 
 export default function ContactForm() {
+    const locale = useLocale();
+    const t = getDictionary(locale).contactForm;
+
     const [commissionType, setCommissionType] = useState("");
     const [replyMethod, setReplyMethod] = useState("");
     const [budgetRange, setBudgetRange] = useState("");
@@ -275,15 +233,8 @@ export default function ContactForm() {
     const [status, setStatus] = useState<FormStatus>("idle");
     const [message, setMessage] = useState("");
 
-    const contactFieldLabel = useMemo(
-        () => getContactFieldLabel(replyMethod),
-        [replyMethod],
-    );
-
-    const contactPlaceholder = useMemo(
-        () => getContactPlaceholder(replyMethod),
-        [replyMethod],
-    );
+    const contactFieldLabel = getContactFieldLabel(replyMethod, t);
+    const contactPlaceholder = getContactPlaceholder(replyMethod, t);
 
     function clearFieldError(field: FieldName) {
         setValidationError((currentError) =>
@@ -296,7 +247,7 @@ export default function ContactForm() {
 
         const form = event.currentTarget;
         const formData = new FormData(form);
-        const error = getFormError(formData);
+        const error = getFormError(formData, t);
 
         if (error) {
             setStatus("idle");
@@ -324,7 +275,7 @@ export default function ContactForm() {
             const result = await response.json();
 
             if (!response.ok) {
-                throw new Error(result.message ?? "Unable to send your request.");
+                throw new Error(result.message ?? t.messages.sendFailure);
             }
 
             form.reset();
@@ -335,15 +286,13 @@ export default function ContactForm() {
             setSpecificDeadline("");
             setTermsAccepted(false);
             setStatus("success");
-            setMessage(
-                "Request transmitted successfully. Navyri will reply through your selected contact method.",
-            );
+            setMessage(t.messages.success);
         } catch (error) {
             setStatus("error");
             setMessage(
                 error instanceof Error
                     ? error.message
-                    : "Unable to send your request. Please try again later.",
+                    : t.messages.failureFallback,
             );
         }
     }
@@ -356,7 +305,7 @@ export default function ContactForm() {
                 <div className="contact-form__validation" role="alert">
                     <span aria-hidden="true">!</span>
                     <div>
-                        <strong>MISSING REQUIRED DATA</strong>
+                        <strong>{t.validationTitle}</strong>
                         <p>{errorMessage}</p>
                     </div>
                 </div>
@@ -370,11 +319,13 @@ export default function ContactForm() {
                         }`}
                     data-contact-field="name"
                 >
-                    <span>Name or alias <em>*</em></span>
+                    <span>
+                        {t.fields.name} <em>*</em>
+                    </span>
                     <input
                         autoComplete="name"
                         name="name"
-                        placeholder="How should I address you?"
+                        placeholder={t.placeholders.name}
                         type="text"
                         onInput={() => clearFieldError("name")}
                     />
@@ -387,7 +338,9 @@ export default function ContactForm() {
                         }`}
                     data-contact-field="replyMethod"
                 >
-                    <span>Preferred reply method <em>*</em></span>
+                    <span>
+                        {t.fields.replyMethod} <em>*</em>
+                    </span>
                     <select
                         name="replyMethod"
                         value={replyMethod}
@@ -396,10 +349,12 @@ export default function ContactForm() {
                             clearFieldError("replyMethod");
                         }}
                     >
-                        <option value="">Select a platform</option>
-                        {replyMethods.map((method) => (
+                        <option value="">
+                            {t.placeholders.selectPlatform}
+                        </option>
+                        {replyMethodValues.map((method) => (
                             <option key={method} value={method}>
-                                {method}
+                                {t.replyMethods[method]}
                             </option>
                         ))}
                     </select>
@@ -412,7 +367,9 @@ export default function ContactForm() {
                         }`}
                     data-contact-field="contactDetail"
                 >
-                    <span>{contactFieldLabel} <em>*</em></span>
+                    <span>
+                        {contactFieldLabel} <em>*</em>
+                    </span>
                     <input
                         key={replyMethod}
                         name="contactDetail"
@@ -420,9 +377,7 @@ export default function ContactForm() {
                         type={replyMethod === "Email" ? "email" : "text"}
                         onInput={() => clearFieldError("contactDetail")}
                     />
-                    <small>
-                        Please provide a valid detail so I can reply through your preferred method.
-                    </small>
+                    <small>{t.placeholders.contactDetailHelp}</small>
                 </label>
 
                 <label
@@ -432,7 +387,9 @@ export default function ContactForm() {
                         }`}
                     data-contact-field="commissionType"
                 >
-                    <span>Commission type <em>*</em></span>
+                    <span>
+                        {t.fields.commissionType} <em>*</em>
+                    </span>
                     <select
                         name="commissionType"
                         value={commissionType}
@@ -441,10 +398,12 @@ export default function ContactForm() {
                             clearFieldError("commissionType");
                         }}
                     >
-                        <option value="">Select a commission type</option>
-                        {commissionTypes.map((type) => (
+                        <option value="">
+                            {t.placeholders.selectCommissionType}
+                        </option>
+                        {commissionTypeValues.map((type) => (
                             <option key={type} value={type}>
-                                {type}
+                                {t.commissionTypes[type]}
                             </option>
                         ))}
                     </select>
@@ -458,10 +417,12 @@ export default function ContactForm() {
                             }`}
                         data-contact-field="otherCommissionType"
                     >
-                        <span>Other commission type <em>*</em></span>
+                        <span>
+                            {t.fields.otherCommissionType} <em>*</em>
+                        </span>
                         <input
                             name="otherCommissionType"
-                            placeholder="Please describe the service you need"
+                            placeholder={t.placeholders.otherCommissionType}
                             type="text"
                             onInput={() => clearFieldError("otherCommissionType")}
                         />
@@ -475,7 +436,9 @@ export default function ContactForm() {
                         }`}
                     data-contact-field="budgetRange"
                 >
-                    <span>Budget range <em>*</em></span>
+                    <span>
+                        {t.fields.budgetRange} <em>*</em>
+                    </span>
                     <select
                         name="budgetRange"
                         value={budgetRange}
@@ -484,10 +447,10 @@ export default function ContactForm() {
                             clearFieldError("budgetRange");
                         }}
                     >
-                        <option value="">Select a range</option>
-                        {budgetRanges.map((range) => (
+                        <option value="">{t.placeholders.selectRange}</option>
+                        {budgetRangeValues.map((range) => (
                             <option key={range} value={range}>
-                                {range}
+                                {t.budgetRanges[range]}
                             </option>
                         ))}
                     </select>
@@ -501,10 +464,12 @@ export default function ContactForm() {
                             }`}
                         data-contact-field="customBudget"
                     >
-                        <span>Custom budget <em>*</em></span>
+                        <span>
+                            {t.fields.customBudget} <em>*</em>
+                        </span>
                         <input
                             name="customBudget"
-                            placeholder="Example: $42 USD or 150,000 COP"
+                            placeholder={t.placeholders.customBudget}
                             type="text"
                             onInput={() => clearFieldError("customBudget")}
                         />
@@ -518,7 +483,9 @@ export default function ContactForm() {
                         }`}
                     data-contact-field="deadline"
                 >
-                    <span>Deadline <em>*</em></span>
+                    <span>
+                        {t.fields.deadline} <em>*</em>
+                    </span>
                     <select
                         name="deadline"
                         value={deadline}
@@ -528,10 +495,12 @@ export default function ContactForm() {
                             clearFieldError("deadline");
                         }}
                     >
-                        <option value="">Select a timeframe</option>
-                        {deadlineOptions.map((option) => (
+                        <option value="">
+                            {t.placeholders.selectTimeframe}
+                        </option>
+                        {deadlineOptionValues.map((option) => (
                             <option key={option} value={option}>
-                                {option}
+                                {t.deadlineOptions[option]}
                             </option>
                         ))}
                     </select>
@@ -545,7 +514,9 @@ export default function ContactForm() {
                             }`}
                         data-contact-field="specificDeadline"
                     >
-                        <span>Requested date <em>*</em></span>
+                        <span>
+                            {t.fields.requestedDate} <em>*</em>
+                        </span>
 
                         <DeadlineCalendar
                             name="specificDeadline"
@@ -559,10 +530,12 @@ export default function ContactForm() {
                 )}
 
                 <label className="contact-field contact-field--wide">
-                    <span>References or links <em>optional</em></span>
+                    <span>
+                        {t.fields.references} <em>{t.fields.optional}</em>
+                    </span>
                     <input
                         name="references"
-                        placeholder="Google Drive, Pinterest, social media post, image link, etc."
+                        placeholder={t.placeholders.references}
                         type="text"
                     />
                 </label>
@@ -574,10 +547,12 @@ export default function ContactForm() {
                         }`}
                     data-contact-field="details"
                 >
-                    <span>Project details <em>*</em></span>
+                    <span>
+                        {t.fields.details} <em>*</em>
+                    </span>
                     <textarea
                         name="details"
-                        placeholder="Please include references, requested expressions or poses, preferred colors, intended use, and anything important for the commission."
+                        placeholder={t.placeholders.details}
                         rows={8}
                         onInput={() => clearFieldError("details")}
                     />
@@ -606,16 +581,20 @@ export default function ContactForm() {
                 </span>
 
                 <span>
-                    I have read and agree to Navyri&apos;s{" "}
-                    <a href="/terms" target="_blank" rel="noreferrer">
-                        Terms of Service
+                    {t.terms.prefix}{" "}
+                    <a
+                        href={localizePath(locale, "/terms")}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        {t.terms.link}
                     </a>{" "}
-                    and understand that submitting a request does not guarantee availability.
+                    {t.terms.suffix}
                 </span>
             </label>
 
             <label className="contact-form__honeypot" aria-hidden="true">
-                Website
+                {t.honeypot}
                 <input
                     autoComplete="off"
                     name="website"
@@ -625,16 +604,14 @@ export default function ContactForm() {
             </label>
 
             <div className="contact-form__footer">
-                <p>
-                    Please do not send payment details, passwords, or other sensitive personal information through this form.
-                </p>
+                <p>{t.footer}</p>
 
                 <button
                     className="contact-form__submit"
                     disabled={!termsAccepted || status === "sending"}
                     type="submit"
                 >
-                    {status === "sending" ? "TRANSMITTING..." : "SEND REQUEST"}
+                    {status === "sending" ? t.sending : t.submit}
                     <span aria-hidden="true">↗</span>
                 </button>
             </div>

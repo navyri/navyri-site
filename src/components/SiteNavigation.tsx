@@ -2,36 +2,50 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getDictionary } from "@/i18n/dictionaries";
+import { localizePath, stripLocale } from "@/i18n/config";
+import { useLocale } from "@/i18n/useLocale";
 
-const navigationItems = [
-    { href: "/", label: "HOME" },
-    { href: "/about", label: "ABOUT" },
-    { href: "/commissions", label: "COMMISSIONS" },
-    { href: "/portfolio", label: "PORTFOLIO" },
-    { href: "/shop", label: "SHOP" },
-    { href: "/terms", label: "TERMS" },
-    { href: "/contact", label: "CONTACT" },
+type NavigationKey =
+    | "home"
+    | "about"
+    | "commissions"
+    | "portfolio"
+    | "terms"
+    | "contact";
+
+const navigationItems: Array<{ href: string; key: NavigationKey }> = [
+    { href: "/", key: "home" },
+    { href: "/about", key: "about" },
+    { href: "/commissions", key: "commissions" },
+    { href: "/portfolio", key: "portfolio" },
+    { href: "/terms", key: "terms" },
+    { href: "/contact", key: "contact" },
 ];
 
 export default function SiteNavigation() {
-    const pathname = usePathname();
+    const pathname = usePathname() ?? "/";
+    const locale = useLocale();
+    const t = getDictionary(locale);
+    const barePath = stripLocale(pathname);
 
     return (
-        <nav className="site-tabs" aria-label="Primary navigation">
+        <nav className="site-tabs" aria-label={t.shell.navigationLabel}>
             {navigationItems.map((item) => {
                 const isActive =
                     item.href === "/"
-                        ? pathname === "/"
-                        : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                        ? barePath === "/"
+                        : barePath === item.href ||
+                          barePath.startsWith(`${item.href}/`);
 
                 return (
                     <Link
                         key={item.href}
-                        href={item.href}
+                        href={localizePath(locale, item.href)}
                         className={`site-tab${isActive ? " site-tab--active" : ""}`}
                         aria-current={isActive ? "page" : undefined}
                     >
-                        {item.label}
+                        {t.shell.nav[item.key]}
                     </Link>
                 );
             })}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getDictionary } from "@/i18n/dictionaries";
+import { useLocale } from "@/i18n/useLocale";
 
 type TwitchStatusData = {
     isLive: boolean;
@@ -15,6 +17,8 @@ type TwitchStatusData = {
 const POLL_INTERVAL_MS = 60_000;
 
 export default function TwitchStatus() {
+    const copy = getDictionary(useLocale()).widgets.twitch;
+
     const [status, setStatus] = useState<TwitchStatusData | null>(null);
 
     useEffect(() => {
@@ -78,25 +82,26 @@ export default function TwitchStatus() {
                 <span className="twitch-status__copy">
                     <span className="twitch-status__state">
                         {status === null
-                            ? "CHECKING SIGNAL"
+                            ? copy.checking
                             : isLive
-                                ? "LIVE NOW"
-                                : "OFFLINE"}
+                                ? copy.live
+                                : copy.offline}
                     </span>
 
                     {isLive ? (
                         <>
                             <span className="twitch-status__title">
-                                <span>
-                                    {status.title || "Live transmission active"}
-                                </span>
+                                <span>{status.title || copy.liveTitle}</span>
                             </span>
 
                             <span className="twitch-status__meta">
                                 <span>
-                                    {status.gameName || "Twitch stream"}
+                                    {status.gameName || copy.streamFallback}
                                     {typeof status.viewerCount === "number"
-                                        ? ` · ${status.viewerCount} watching`
+                                        ? ` · ${copy.watching.replace(
+                                            "{count}",
+                                            String(status.viewerCount),
+                                        )}`
                                         : ""}
                                 </span>
                             </span>
@@ -106,16 +111,16 @@ export default function TwitchStatus() {
                             <span className="twitch-status__title">
                                 <span>
                                     {unavailable
-                                        ? "Signal temporarily unavailable"
-                                        : "No active transmission detected"}
+                                        ? copy.unavailableTitle
+                                        : copy.offlineTitle}
                                 </span>
                             </span>
 
                             <span className="twitch-status__meta">
                                 <span>
                                     {unavailable
-                                        ? "Try again in a moment."
-                                        : "Follow @navyri for the next stream."}
+                                        ? copy.unavailableMeta
+                                        : copy.offlineMeta}
                                 </span>
                             </span>
                         </>
