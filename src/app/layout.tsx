@@ -4,8 +4,11 @@ import { Analytics } from "@vercel/analytics/next";
 import SiteChrome from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://navyri.net",
+  ),
   title: "Navyri",
-  description: "Navyri — VTuber, artist, collector, and creator.",
+  description: "Navyri — VTuber, artist, collector and creator.",
 };
 
 /**
@@ -16,7 +19,11 @@ export const metadata: Metadata = {
 const localeBootScript = `(function () {
   try {
     var path = location.pathname;
-    var isEs = path === "/es" || path.indexOf("/es/") === 0;
+    var isEs =
+      path === "/es" ||
+      path.indexOf("/es/") === 0 ||
+      path === "/shop" ||
+      path.indexOf("/shop/") === 0;
     var stored = null;
 
     try {

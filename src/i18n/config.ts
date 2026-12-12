@@ -24,18 +24,34 @@ function normalizePath(pathname: string): string {
 export function getLocaleFromPath(pathname: string): Locale {
     const path = normalizePath(pathname);
 
-    return path === "/es" || path.startsWith("/es/") ? "es" : defaultLocale;
+    if (path === "/es" || path.startsWith("/es/")) {
+        return "es";
+    }
+
+    if (path === "/en" || path.startsWith("/en/")) {
+        return "en";
+    }
+
+    /*
+     * The shop is Spanish by default ("/shop"), with the English version at
+     * "/en/shop". Every other bare route keeps the site-wide default (en).
+     */
+    if (path === "/shop" || path.startsWith("/shop/")) {
+        return "es";
+    }
+
+    return defaultLocale;
 }
 
 /** Removes the locale prefix from a pathname, returning the bare route ("/es/about" → "/about"). */
 export function stripLocale(pathname: string): string {
     const path = normalizePath(pathname);
 
-    if (path === "/es") {
+    if (path === "/es" || path === "/en") {
         return "/";
     }
 
-    if (path.startsWith("/es/")) {
+    if (path.startsWith("/es/") || path.startsWith("/en/")) {
         return path.slice(3);
     }
 
@@ -48,6 +64,19 @@ export function stripLocale(pathname: string): string {
  */
 export function localizePath(locale: Locale, path: string): string {
     const bare = stripLocale(path);
+
+    /*
+     * The shop inverts the site default: Spanish lives at the bare path and
+     * English at /en/shop, so /shop reads Spanish before anything else.
+     * Admin routes under /shop have no English twin, so they stay as-is.
+     */
+    if (bare === "/shop") {
+        return locale === "es" ? bare : `/en${bare}`;
+    }
+
+    if (bare.startsWith("/shop/")) {
+        return bare;
+    }
 
     if (locale === "es") {
         return bare === "/" ? "/es" : `/es${bare}`;

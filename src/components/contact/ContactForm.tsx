@@ -325,6 +325,9 @@ export default function ContactForm() {
                     <input
                         autoComplete="name"
                         name="name"
+                        required
+                        aria-required="true"
+                        aria-invalid={validationError?.field === "name"}
                         placeholder={t.placeholders.name}
                         type="text"
                         onInput={() => clearFieldError("name")}
@@ -343,6 +346,9 @@ export default function ContactForm() {
                     </span>
                     <select
                         name="replyMethod"
+                        required
+                        aria-required="true"
+                        aria-invalid={validationError?.field === "replyMethod"}
                         value={replyMethod}
                         onChange={(event) => {
                             setReplyMethod(event.target.value);
@@ -373,6 +379,9 @@ export default function ContactForm() {
                     <input
                         key={replyMethod}
                         name="contactDetail"
+                        required
+                        aria-required="true"
+                        aria-invalid={validationError?.field === "contactDetail"}
                         placeholder={contactPlaceholder}
                         type={replyMethod === "Email" ? "email" : "text"}
                         onInput={() => clearFieldError("contactDetail")}
@@ -392,6 +401,9 @@ export default function ContactForm() {
                     </span>
                     <select
                         name="commissionType"
+                        required
+                        aria-required="true"
+                        aria-invalid={validationError?.field === "commissionType"}
                         value={commissionType}
                         onChange={(event) => {
                             setCommissionType(event.target.value);
@@ -422,6 +434,9 @@ export default function ContactForm() {
                         </span>
                         <input
                             name="otherCommissionType"
+                            required
+                            aria-required="true"
+                            aria-invalid={validationError?.field === "otherCommissionType"}
                             placeholder={t.placeholders.otherCommissionType}
                             type="text"
                             onInput={() => clearFieldError("otherCommissionType")}
@@ -441,6 +456,9 @@ export default function ContactForm() {
                     </span>
                     <select
                         name="budgetRange"
+                        required
+                        aria-required="true"
+                        aria-invalid={validationError?.field === "budgetRange"}
                         value={budgetRange}
                         onChange={(event) => {
                             setBudgetRange(event.target.value);
@@ -469,6 +487,9 @@ export default function ContactForm() {
                         </span>
                         <input
                             name="customBudget"
+                            required
+                            aria-required="true"
+                            aria-invalid={validationError?.field === "customBudget"}
                             placeholder={t.placeholders.customBudget}
                             type="text"
                             onInput={() => clearFieldError("customBudget")}
@@ -488,6 +509,9 @@ export default function ContactForm() {
                     </span>
                     <select
                         name="deadline"
+                        required
+                        aria-required="true"
+                        aria-invalid={validationError?.field === "deadline"}
                         value={deadline}
                         onChange={(event) => {
                             setDeadline(event.target.value);
@@ -552,6 +576,9 @@ export default function ContactForm() {
                     </span>
                     <textarea
                         name="details"
+                        required
+                        aria-required="true"
+                        aria-invalid={validationError?.field === "details"}
                         placeholder={t.placeholders.details}
                         rows={8}
                         onInput={() => clearFieldError("details")}
@@ -569,6 +596,9 @@ export default function ContactForm() {
                 <input
                     checked={termsAccepted}
                     name="termsAccepted"
+                    required
+                    aria-required="true"
+                    aria-invalid={validationError?.field === "termsAccepted"}
                     type="checkbox"
                     onChange={(event) => {
                         setTermsAccepted(event.target.checked);

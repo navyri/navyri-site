@@ -146,7 +146,7 @@ export const portfolioDirectories: PortfolioDirectory[] = [
     path: ["banners-stream-assets"],
     code: "FOLDER 06",
     title: "BANNER & STREAM ASSET FILES",
-    description: "Banners, overlays, panels, alerts, and stream-ready assets.",
+    description: "Banners, overlays, panels, alerts stream-ready assets.",
     children: [
       {
         path: ["banners-stream-assets", "banners"],
