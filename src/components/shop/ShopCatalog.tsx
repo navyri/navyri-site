@@ -495,6 +495,8 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
     const [selectedRarities, setSelectedRarities] = useState<Set<string>>(
         () => new Set(),
     );
+    const [rarityOpen, setRarityOpen] = useState(false);
+    const rarityDropdownRef = useRef<HTMLDivElement>(null);
     const [query, setQuery] = useState(() =>
         (searchParams.get("q") ?? "").slice(0, 120),
     );
@@ -555,14 +557,15 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
 
     /*
      * Rarities that actually exist under the current browse filters (view,
-     * category, brand and pack — everything except rarity and search), so the
-     * chips only offer choices that return results. Ordered rarest first.
+     * category, brand and pack — everything except rarity and search), with
+     * their counts, so the dropdown only offers choices that return results.
+     * Ordered rarest first.
      */
     const availableRarities = useMemo(() => {
         const selectedSet =
             kayouSetFilters.find((filter) => filter.value === kayouSet) ??
             kayouSetFilters[0];
-        const present = new Set<string>();
+        const counts = new Map<string, number>();
 
         localizedItems.forEach((item) => {
             const normalizedTags = item.tags.map((tag) =>
@@ -595,13 +598,15 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
             }
 
             if (item.rarity) {
-                present.add(item.rarity.toLocaleUpperCase());
+                const rarity = item.rarity.toLocaleUpperCase();
+
+                counts.set(rarity, (counts.get(rarity) ?? 0) + 1);
             }
         });
 
-        return Array.from(present).sort(
-            (a, b) => rarityRank(b) - rarityRank(a),
-        );
+        return Array.from(counts.entries())
+            .sort((a, b) => rarityRank(b[0]) - rarityRank(a[0]))
+            .map(([rarity, count]) => ({ rarity, count }));
     }, [
         cardBrand,
         category,
@@ -792,6 +797,43 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
 
     const canChooseRarities =
         category === "card" && cardBrand === "kayou";
+
+    const rarityButtonLabel =
+        selectedRarities.size === 0
+            ? t.catalog.rarity.all
+            : selectedRarities.size === 1
+              ? [...selectedRarities][0]
+              : `${t.catalog.rarity.label} (${selectedRarities.size})`;
+
+    // Close the rarity dropdown on outside click / Escape.
+    useEffect(() => {
+        if (!rarityOpen) {
+            return;
+        }
+
+        function onPointerDown(event: PointerEvent) {
+            if (
+                rarityDropdownRef.current &&
+                !rarityDropdownRef.current.contains(event.target as Node)
+            ) {
+                setRarityOpen(false);
+            }
+        }
+
+        function onKeyDown(event: KeyboardEvent) {
+            if (event.key === "Escape") {
+                setRarityOpen(false);
+            }
+        }
+
+        document.addEventListener("pointerdown", onPointerDown);
+        document.addEventListener("keydown", onKeyDown);
+
+        return () => {
+            document.removeEventListener("pointerdown", onPointerDown);
+            document.removeEventListener("keydown", onKeyDown);
+        };
+    }, [rarityOpen]);
 
     useEffect(() => {
         if (!selectedItem) {
@@ -1361,48 +1403,6 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                         </div>
                     )}
 
-                    {canChooseRarities && (
-                        <div
-                            className="shop-quick-filters"
-                            aria-label={t.catalog.rarity.ariaLabel}
-                        >
-                            <span>{t.catalog.rarity.label}</span>
-
-                            <div>
-                                <button
-                                    type="button"
-                                    className={
-                                        selectedRarities.size === 0
-                                            ? "shop-filter shop-filter--active"
-                                            : "shop-filter"
-                                    }
-                                    onClick={clearRarities}
-                                >
-                                    {t.catalog.rarity.all}
-                                </button>
-
-                                {availableRarities.map((rarity) => {
-                                    const isActive = selectedRarities.has(rarity);
-
-                                    return (
-                                        <button
-                                            key={rarity}
-                                            type="button"
-                                            className={
-                                                isActive
-                                                    ? "shop-filter shop-filter--active"
-                                                    : "shop-filter"
-                                            }
-                                            onClick={() => toggleRarity(rarity)}
-                                        >
-                                            {rarity}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    )}
-
                     {category !== "all" &&
                         category !== "card" &&
                         activeCategoryFilters.length > 0 && (
@@ -1443,28 +1443,127 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                             </div>
                         )}
 
-                    <label className="shop-search" htmlFor="shop-search">
-                        <span>
-                            {fillShopText(t.catalog.search.label, {
-                                view: activeView.label,
-                            })}
-                        </span>
+                    <div className="shop-search-row">
+                        <label className="shop-search" htmlFor="shop-search">
+                            <span>
+                                {fillShopText(t.catalog.search.label, {
+                                    view: activeView.label,
+                                })}
+                            </span>
 
-                        <div className="shop-search__input-wrap">
-                            <span aria-hidden="true">⌕</span>
+                            <div className="shop-search__input-wrap">
+                                <span aria-hidden="true">⌕</span>
 
-                            <input
-                                id="shop-search"
-                                type="search"
-                                value={query}
-                                onChange={(event) =>
-                                    handleSearchChange(event.target.value)
-                                }
-                                placeholder={t.catalog.search.placeholder}
-                                autoComplete="off"
-                            />
-                        </div>
-                    </label>
+                                <input
+                                    id="shop-search"
+                                    type="search"
+                                    value={query}
+                                    onChange={(event) =>
+                                        handleSearchChange(event.target.value)
+                                    }
+                                    placeholder={t.catalog.search.placeholder}
+                                    autoComplete="off"
+                                />
+                            </div>
+                        </label>
+
+                        {canChooseRarities && (
+                            <div
+                                className="shop-rarity-dropdown"
+                                ref={rarityDropdownRef}
+                            >
+                                <span>{t.catalog.rarity.label}</span>
+
+                                <button
+                                    type="button"
+                                    className="shop-rarity-dropdown__button"
+                                    aria-haspopup="true"
+                                    aria-expanded={rarityOpen}
+                                    onClick={() =>
+                                        setRarityOpen((open) => !open)
+                                    }
+                                >
+                                    <span>{rarityButtonLabel}</span>
+                                    <span
+                                        aria-hidden="true"
+                                        className={
+                                            rarityOpen
+                                                ? "shop-rarity-dropdown__chevron shop-rarity-dropdown__chevron--open"
+                                                : "shop-rarity-dropdown__chevron"
+                                        }
+                                    >
+                                        ▾
+                                    </span>
+                                </button>
+
+                                {rarityOpen ? (
+                                    <div
+                                        className="shop-rarity-dropdown__panel"
+                                        role="group"
+                                        aria-label={
+                                            t.catalog.rarity.ariaLabel
+                                        }
+                                    >
+                                        <label className="shop-rarity-dropdown__option">
+                                            <input
+                                                type="checkbox"
+                                                checked={
+                                                    selectedRarities.size ===
+                                                    0
+                                                }
+                                                onChange={clearRarities}
+                                            />
+                                            <span>
+                                                {t.catalog.rarity.all}
+                                            </span>
+                                            <span className="shop-rarity-dropdown__count">
+                                                {
+                                                    availableRarities.reduce(
+                                                        (sum, entry) =>
+                                                            sum + entry.count,
+                                                        0,
+                                                    )
+                                                }
+                                            </span>
+                                        </label>
+
+                                        {availableRarities.map(
+                                            ({ rarity, count }) => (
+                                                <label
+                                                    key={rarity}
+                                                    className="shop-rarity-dropdown__option"
+                                                >
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={selectedRarities.has(
+                                                            rarity,
+                                                        )}
+                                                        onChange={() =>
+                                                            toggleRarity(rarity)
+                                                        }
+                                                    />
+                                                    <span>{rarity}</span>
+                                                    <span className="shop-rarity-dropdown__count">
+                                                        {count}
+                                                    </span>
+                                                </label>
+                                            ),
+                                        )}
+
+                                        {selectedRarities.size > 0 ? (
+                                            <button
+                                                type="button"
+                                                className="shop-filter"
+                                                onClick={clearRarities}
+                                            >
+                                                {t.catalog.rarity.all}
+                                            </button>
+                                        ) : null}
+                                    </div>
+                                ) : null}
+                            </div>
+                        )}
+                    </div>
                 </div>
 
                 <p className="shop-catalog__result-count" aria-live="polite">
