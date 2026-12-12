@@ -40,7 +40,7 @@ export default function ShopView({ locale }: ShopViewProps) {
                 className="shop-layout"
                 aria-label={t.ariaLabel}
             >
-                <div className="shop-main">
+                <div className="shop-main shop-main--catalog">
                     <section className="shop-intro" aria-labelledby="shop-title">
                         <div className="shop-intro__titlebar">
                             <span>{t.intro.titlebarLeft}</span>

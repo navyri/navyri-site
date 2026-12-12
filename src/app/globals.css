@@ -7674,6 +7674,16 @@ button.contact-calendar__day:disabled {
   align-content: space-between;
 }
 
+/* Shop page: only the catalog panel absorbs the extra height (so its
+   bottom lines up with the sidebar); intro/notice keep natural height */
+.shop-main--catalog {
+  grid-template-rows: auto auto 1fr;
+}
+
+.shop-main--catalog .shop-panel--catalog {
+  min-height: 0;
+}
+
 .shop-intro {
   overflow: hidden;
   border: 1px solid var(--border-bright);
