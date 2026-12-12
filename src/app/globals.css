@@ -9340,6 +9340,15 @@ button.contact-calendar__day:disabled {
   text-shadow: 0 0 0.55rem var(--status-open-shadow);
 }
 
+.shop-modal__price-note {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+
 .shop-modal__action {
   justify-content: center;
   width: 100%;

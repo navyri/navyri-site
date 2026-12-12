@@ -1773,6 +1773,8 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
 
                                                                             {view ===
                                                                                 "available" &&
+                                                                                requestMode ===
+                                                                                    "purchase" &&
                                                                                 item.category ===
                                                                                     "card" && (
                                                                                     <span className="shop-card__price-badge">
@@ -1815,6 +1817,8 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
 
                                                                     {view ===
                                                                         "available" &&
+                                                                        requestMode ===
+                                                                            "purchase" &&
                                                                         item.category ===
                                                                             "card" && (
                                                                             <span className="shop-card__price-badge">
@@ -2516,6 +2520,13 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                 <p className="shop-modal__price">
                                     {getPriceLabel(selectedItem, t, locale)}
                                 </p>
+
+                                {view === "available" &&
+                                    requestMode === "trade" && (
+                                        <p className="shop-modal__price-note">
+                                            {t.catalog.modal.referenceValue}
+                                        </p>
+                                    )}
 
                                 {view === "available" &&
                                     canAddToRequest(selectedItem) && (

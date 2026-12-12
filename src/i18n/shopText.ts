@@ -367,6 +367,7 @@ const shopEn = {
             tradeNote: "PART OF A MULTI-ITEM TRADE",
             soldOn: "SOLD ON {date}",
             tradedOn: "TRADED ON {date}",
+            referenceValue: "Reference value for the trade",
             groupItems: "ITEMS IN THIS ORDER",
             groupTotal: "TOTAL",
             temporarilyReserved:
@@ -741,6 +742,7 @@ const shopEs: ShopText = {
             tradeNote: "PARTE DE UN INTERCAMBIO DE VARIOS ARTÍCULOS",
             soldOn: "VENDIDO EL {date}",
             tradedOn: "INTERCAMBIADO EL {date}",
+            referenceValue: "Valor de referencia para el intercambio",
             groupItems: "ARTÍCULOS DE ESTE PEDIDO",
             groupTotal: "TOTAL",
             temporarilyReserved:
