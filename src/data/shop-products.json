@@ -102,7 +102,7 @@
     "description": "Kayou TR card of Pinkie Pie from Rainbow Edition Series 4.",
     "rarity": "TR",
     "cardReference": "CH04-TR-002L3",
-    "priceCop": 18500,
+    "priceCop": 9000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -140,7 +140,7 @@
     "description": "Kayou FR card of Autumn Blaze from Rainbow Edition Series 4.",
     "rarity": "FR",
     "cardReference": "CH04-FR-017L1",
-    "priceCop": 13500,
+    "priceCop": 18500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -178,7 +178,7 @@
     "description": "Kayou FR card of Strawberry Sunrise from Rainbow Edition Series 4.",
     "rarity": "FR",
     "cardReference": "CH04-FR-013L1",
-    "priceCop": 9500,
+    "priceCop": 16000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -216,7 +216,7 @@
     "description": "Kayou FR card of Pipsqueak from Rainbow Edition Series 4.",
     "rarity": "FR",
     "cardReference": "CH04-FR-016L1",
-    "priceCop": 9500,
+    "priceCop": 16000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -292,7 +292,7 @@
     "description": "Kayou R card of Twilight Sparkle from Rainbow Edition Series 4.",
     "rarity": "R",
     "cardReference": "HY06-R-001L1",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 3,
       "reserved": 0,
@@ -330,7 +330,7 @@
     "description": "Kayou R card of Spike from Rainbow Edition Series 4.",
     "rarity": "R",
     "cardReference": "HY06-R-007L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -353,7 +353,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "YH-T05-001",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -391,7 +391,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY09-R-001L1",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 4,
       "reserved": 0,
@@ -426,7 +426,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY07-R-001L1",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -566,7 +566,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-023L3",
-    "priceCop": 14000,
+    "priceCop": 12000,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -811,7 +811,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "HY06-SR-004L2",
-    "priceCop": 3000,
+    "priceCop": 3500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -881,7 +881,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "HY11-SR-005L2",
-    "priceCop": 3000,
+    "priceCop": 3500,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -916,7 +916,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "HY09-SR-009L2",
-    "priceCop": 3000,
+    "priceCop": 3500,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -951,7 +951,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "HY09-SR-010L2",
-    "priceCop": 3000,
+    "priceCop": 3500,
     "inventory": {
       "available": 3,
       "reserved": 0,
@@ -1057,7 +1057,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "YH-T05-005",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 3,
       "reserved": 0,
@@ -1092,7 +1092,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY06-R-005L1",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -1127,7 +1127,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY09-R-005L1",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -1162,7 +1162,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY07-R-005L1",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -1267,7 +1267,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "PTR",
     "cardReference": "HY06-PTR-004L3",
-    "priceCop": 12500,
+    "priceCop": 17500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -1305,7 +1305,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "PTR",
     "cardReference": "HY06-PTR-034L3",
-    "priceCop": 12500,
+    "priceCop": 17500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -1343,7 +1343,7 @@
     "included": "Normal protective sleeve, taped gently with masking tape to a piece of thick cardboard for shipping, so the shiny finish does not scratch against the packaging. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "UR",
     "cardReference": "FX01-UR-004L4",
-    "priceCop": 11000,
+    "priceCop": 14500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -1379,7 +1379,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "YH-T05-002",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 3,
       "reserved": 0,
@@ -1414,7 +1414,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY06-R-002L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 3,
       "reserved": 0,
@@ -1449,7 +1449,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY09-R-002L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 4,
       "reserved": 0,
@@ -1589,7 +1589,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-017L3",
-    "priceCop": 13500,
+    "priceCop": 11500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -1625,7 +1625,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-024L3",
-    "priceCop": 12500,
+    "priceCop": 11000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -1695,7 +1695,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY09-R-003L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 6,
       "reserved": 0,
@@ -1730,7 +1730,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY08-R-003L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -1765,7 +1765,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY07-R-003L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -1800,7 +1800,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "YH-T05-003",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -1975,7 +1975,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "HY06-SR-006L2",
-    "priceCop": 3000,
+    "priceCop": 3500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -2010,7 +2010,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "HY09-SR-011L2",
-    "priceCop": 3000,
+    "priceCop": 3500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -2045,7 +2045,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "HY09-SR-012L2",
-    "priceCop": 3000,
+    "priceCop": 3500,
     "inventory": {
       "available": 3,
       "reserved": 0,
@@ -2152,7 +2152,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-028L3",
-    "priceCop": 11500,
+    "priceCop": 10000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -2187,7 +2187,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-006L3",
-    "priceCop": 12000,
+    "priceCop": 10500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -2223,7 +2223,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY07-R-007L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -2328,7 +2328,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-007L3",
-    "priceCop": 11500,
+    "priceCop": 10000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -2364,7 +2364,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY07-R-013L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -2539,7 +2539,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SCR",
     "cardReference": "FX01-SCR-009L3",
-    "priceCop": 40000,
+    "priceCop": 42000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -2610,7 +2610,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-010L3",
-    "priceCop": 11000,
+    "priceCop": 9500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -2648,7 +2648,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-015L3",
-    "priceCop": 11500,
+    "priceCop": 10000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -2948,7 +2948,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY07-R-027L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -3018,7 +3018,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY06-R-020L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 3,
       "reserved": 0,
@@ -3193,7 +3193,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY07-R-028L1",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -3269,7 +3269,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY09-R-024L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -4516,7 +4516,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY07-R-017L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -4761,7 +4761,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY11-HR-016L3",
-    "priceCop": 14500,
+    "priceCop": 12000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -4798,7 +4798,7 @@
     "included": "Normal protective sleeve, taped gently with masking tape to a piece of thick cardboard for shipping, so the shiny finish does not scratch against the packaging. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "UR",
     "cardReference": "HY11-UR-014L4",
-    "priceCop": 8500,
+    "priceCop": 13000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -4833,7 +4833,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-030L3",
-    "priceCop": 13500,
+    "priceCop": 11500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -4868,7 +4868,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY09-HR-021L3",
-    "priceCop": 15500,
+    "priceCop": 12500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -4912,7 +4912,7 @@
     "included": "Normal protective sleeve, taped gently with masking tape to a piece of thick cardboard for shipping, so the shiny finish does not scratch against the packaging. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SSR",
     "cardReference": "HY09-SSR-019L3",
-    "priceCop": 3000,
+    "priceCop": 3500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -4982,7 +4982,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "HY06-SR-020L2",
-    "priceCop": 2500,
+    "priceCop": 3000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5052,7 +5052,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "HY06-SR-013L2",
-    "priceCop": 2500,
+    "priceCop": 3000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5122,7 +5122,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "YH-T05-032",
-    "priceCop": 2500,
+    "priceCop": 3000,
     "inventory": {
       "available": 2,
       "reserved": 0,
@@ -5157,7 +5157,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SR",
     "cardReference": "YH-T05-034",
-    "priceCop": 2500,
+    "priceCop": 3000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5192,7 +5192,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "LSR",
     "cardReference": "YH-LSR-080",
-    "priceCop": 18000,
+    "priceCop": 21000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5227,7 +5227,7 @@
     "included": "Normal protective sleeve, taped gently with masking tape to a piece of thick cardboard for shipping, so the shiny finish does not scratch against the packaging. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SSR",
     "cardReference": "FX01-SSR-008L3",
-    "priceCop": 8000,
+    "priceCop": 8500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5263,7 +5263,7 @@
     "included": "Normal protective sleeve, taped gently with masking tape to a piece of thick cardboard for shipping, so the shiny finish does not scratch against the packaging. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "SSR",
     "cardReference": "FX01-SSR-007L3",
-    "priceCop": 7000,
+    "priceCop": 7500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5407,7 +5407,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "PTR",
     "cardReference": "HY06-PTR-022L3",
-    "priceCop": 13500,
+    "priceCop": 18500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5447,7 +5447,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "PTR",
     "cardReference": "HY06-PTR-028L3",
-    "priceCop": 13500,
+    "priceCop": 18500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5488,7 +5488,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY07-HR-018L3",
-    "priceCop": 16500,
+    "priceCop": 12500,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5529,7 +5529,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY07-HR-033L3",
-    "priceCop": 14000,
+    "priceCop": 12000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5679,7 +5679,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY11-R-015L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5751,7 +5751,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY11-R-007L1",
-    "priceCop": 2500,
+    "priceCop": 2000,
     "inventory": {
       "available": 3,
       "reserved": 0,
@@ -5787,7 +5787,7 @@
     "included": "Normal protective sleeve plus a rigid top loader for extra protection in shipping (sleeve first, top loader second, so the rigid plastic never touches the card's shine). This keeps the corners safe from bends in transit. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "HR",
     "cardReference": "HY11-HR-028L3",
-    "priceCop": 11500,
+    "priceCop": 10000,
     "inventory": {
       "available": 1,
       "reserved": 0,
@@ -5894,7 +5894,7 @@
     "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
     "rarity": "R",
     "cardReference": "HY11-R-001L1",
-    "priceCop": 3000,
+    "priceCop": 2500,
     "inventory": {
       "available": 1,
       "reserved": 0,
