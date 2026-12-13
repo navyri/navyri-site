@@ -167,7 +167,7 @@ function rarityRank(rarity: string | undefined) {
     return RARITY_RANK[rarity.toUpperCase()] ?? 0;
 }
 
-/** Featured listings first (the mystery packs), then manual group order, then rarest rarity, then highest price, then portrait cards. */
+/** Featured listings first (the mystery packs), then manual group order, then portrait cards (landscape last), then rarest rarity, then highest price. */
 function compareForDisplay(a: ShopItem, b: ShopItem) {
     const aFeatured = a.featured ? 0 : 1;
     const bFeatured = b.featured ? 0 : 1;
@@ -200,6 +200,15 @@ function compareForDisplay(a: ShopItem, b: ShopItem) {
         }
     }
 
+    // Portrait cards first as a block; landscape cards go last (for a
+    // clean, even grid), each block ordered by rarity then price below.
+    const aLandscape = a.imageOrientation === "landscape" ? 1 : 0;
+    const bLandscape = b.imageOrientation === "landscape" ? 1 : 0;
+
+    if (aLandscape !== bLandscape) {
+        return aLandscape - bLandscape;
+    }
+
     const rarityDiff = rarityRank(b.rarity) - rarityRank(a.rarity);
 
     if (rarityDiff !== 0) {
@@ -208,16 +217,7 @@ function compareForDisplay(a: ShopItem, b: ShopItem) {
 
     // Within the same rarity tier: highest price first (no-price/trade
     // listings go last within the tier).
-    const priceDiff = (b.priceCop ?? -1) - (a.priceCop ?? -1);
-
-    if (priceDiff !== 0) {
-        return priceDiff;
-    }
-
-    const aLandscape = a.imageOrientation === "landscape" ? 1 : 0;
-    const bLandscape = b.imageOrientation === "landscape" ? 1 : 0;
-
-    return aLandscape - bLandscape;
+    return (b.priceCop ?? -1) - (a.priceCop ?? -1);
 }
 
 function getCategoryQuickFilters(t: ShopText): Partial<
