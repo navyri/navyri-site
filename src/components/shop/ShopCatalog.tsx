@@ -168,48 +168,35 @@ function rarityRank(rarity: string | undefined) {
 }
 
 /*
- * Filter tiers from the owner's hierarchy. Slash-joined rarities share a
- * tier (e.g. SC and SCR filter together); the dropdown always lists every
- * tier — even with zero cards today — so future rarities (ZR, SGR, XR…)
- * appear (disabled) until a card with that rarity is added.
+ * Every rarity code from the owner's hierarchy, listed individually in
+ * the filter dropdown (collectors search the exact acronym printed on
+ * their cards) in hierarchy order. Codes with zero cards in the current
+ * browse scope still appear (disabled) so future rarities — ZR, SGR,
+ * XR… — are ready the moment a card with that rarity is added. Any
+ * future unlisted code present in the data is appended as its own row.
  */
-const RARITY_TIERS = [
-    { id: "ZR", label: "ZR / Z", codes: ["ZR", "Z"] },
-    { id: "SCR", label: "SC / SCR", codes: ["SC", "SCR"] },
-    { id: "SGR", label: "SGR", codes: ["SGR"] },
-    { id: "XR", label: "XR / USR / MTR", codes: ["XR", "USR", "MTR"] },
-    { id: "LSR", label: "LSR", codes: ["LSR"] },
-    {
-        id: "PTR",
-        label: "CR / PTR / FR / TGR",
-        codes: ["CR", "PTR", "FR", "TGR"],
-    },
-    { id: "UR", label: "UR", codes: ["UR"] },
-    { id: "HR", label: "HR", codes: ["HR"] },
-    { id: "TR", label: "TR", codes: ["TR"] },
-    { id: "SSR", label: "SSR", codes: ["SSR"] },
-    { id: "SR", label: "SR", codes: ["SR"] },
-    { id: "R", label: "R / N*", codes: ["R"] },
+const RARITY_CODES = [
+    "ZR",
+    "Z",
+    "SC",
+    "SCR",
+    "SGR",
+    "XR",
+    "USR",
+    "MTR",
+    "LSR",
+    "CR",
+    "PTR",
+    "FR",
+    "TGR",
+    "UR",
+    "HR",
+    "TR",
+    "SSR",
+    "SR",
+    "R",
+    "N",
 ] as const;
-
-function getRarityTierId(rarity: string | undefined) {
-    if (!rarity) {
-        return "";
-    }
-
-    const code = rarity.toUpperCase();
-
-    // N* tier: any rarity code starting with N (N, NR, …) groups with R.
-    if (code.startsWith("N")) {
-        return "R";
-    }
-
-    return (
-        RARITY_TIERS.find((tier) =>
-            (tier.codes as readonly string[]).includes(code),
-        )?.id ?? code
-    );
-}
 
 /** Featured listings first (the mystery packs), then manual group order, then portrait cards (landscape last), then rarest rarity, then highest price. */
 function compareForDisplay(a: ShopItem, b: ShopItem) {
@@ -653,27 +640,25 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
             }
 
             if (item.rarity) {
-                const tierId = getRarityTierId(item.rarity);
+                const code = item.rarity.toLocaleUpperCase();
 
-                counts.set(tierId, (counts.get(tierId) ?? 0) + 1);
+                counts.set(code, (counts.get(code) ?? 0) + 1);
             }
         });
 
-        const knownTierIds = new Set<string>(
-            RARITY_TIERS.map((tier) => tier.id),
-        );
-        const unknownTiers = Array.from(counts.entries())
-            .filter(([tierId]) => !knownTierIds.has(tierId))
+        const knownCodes = new Set<string>(RARITY_CODES);
+        const unknownCodes = Array.from(counts.entries())
+            .filter(([code]) => !knownCodes.has(code))
             .sort((a, b) => rarityRank(b[0]) - rarityRank(a[0]))
             .map(([id, count]) => ({ id, label: id, count }));
 
         return [
-            ...RARITY_TIERS.map((tier) => ({
-                id: tier.id,
-                label: tier.label,
-                count: counts.get(tier.id) ?? 0,
+            ...RARITY_CODES.map((code) => ({
+                id: code,
+                label: code,
+                count: counts.get(code) ?? 0,
             })),
-            ...unknownTiers,
+            ...unknownCodes,
         ];
     }, [
         cardBrand,
@@ -714,7 +699,7 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
 
             const matchesRarity =
                 selectedRarities.size === 0 ||
-                selectedRarities.has(getRarityTierId(normalizedRarity));
+                selectedRarities.has(normalizedRarity);
 
             const matchesSearch =
                 !normalizedQuery || searchText.includes(normalizedQuery);
@@ -870,9 +855,7 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
         selectedRarities.size === 0
             ? t.catalog.rarity.all
             : selectedRarities.size === 1
-              ? (RARITY_TIERS.find(
-                    (tier) => tier.id === [...selectedRarities][0],
-                )?.label ?? [...selectedRarities][0])
+              ? [...selectedRarities][0]
               : `${t.catalog.rarity.label} (${selectedRarities.size})`;
 
     // Close the rarity dropdown on outside click / Escape.
