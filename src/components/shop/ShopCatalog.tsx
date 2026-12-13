@@ -131,30 +131,31 @@ function getKayouSetFilters(t: ShopText): Array<{
 }
 
 /*
- * Display order: the user's rarity hierarchy, rarest first
- * (SCR > LSR > HR > PTR > FR > TR > UR > SSR > SR > R). The chase tiers
- * that never made it into the catalog (SC/ZR/SGR/◇ZR) and the Rainbow
- * ultra-rares (XR/USR/MTR/TGR) slot in right under SCR as documented.
+ * Display order: the owner's rarity hierarchy, rarest first
+ * (ZR/Z > SC/SCR > SGR > XR/USR/MTR > LSR > CR/PTR/FR/TGR > UR > HR >
+ * TR > SSR > SR > R/N*). Rarities joined by "/" share a tier.
  */
 const RARITY_RANK: Record<string, number> = {
-    SCR: 1000,
-    SC: 990,
-    "◇ZR": 980,
-    ZR: 970,
-    SGR: 960,
-    XR: 950,
-    USR: 940,
-    MTR: 930,
-    TGR: 920,
-    LSR: 900,
-    HR: 800,
+    ZR: 1200,
+    Z: 1200,
+    SC: 1100,
+    SCR: 1100,
+    SGR: 1000,
+    XR: 900,
+    USR: 900,
+    MTR: 900,
+    LSR: 800,
+    CR: 700,
     PTR: 700,
-    FR: 600,
-    TR: 500,
-    UR: 400,
+    FR: 700,
+    TGR: 700,
+    UR: 600,
+    HR: 500,
+    TR: 400,
     SSR: 300,
     SR: 200,
     R: 100,
+    N: 100,
     C: 50,
 };
 
@@ -166,7 +167,7 @@ function rarityRank(rarity: string | undefined) {
     return RARITY_RANK[rarity.toUpperCase()] ?? 0;
 }
 
-/** Featured listings first (e.g. the mystery starter packs), then manual group order, then portrait cards, then rarest rarity. */
+/** Featured listings first (the mystery packs), then manual group order, then rarest rarity, then highest price, then portrait cards. */
 function compareForDisplay(a: ShopItem, b: ShopItem) {
     const aFeatured = a.featured ? 0 : 1;
     const bFeatured = b.featured ? 0 : 1;
@@ -199,14 +200,24 @@ function compareForDisplay(a: ShopItem, b: ShopItem) {
         }
     }
 
+    const rarityDiff = rarityRank(b.rarity) - rarityRank(a.rarity);
+
+    if (rarityDiff !== 0) {
+        return rarityDiff;
+    }
+
+    // Within the same rarity tier: highest price first (no-price/trade
+    // listings go last within the tier).
+    const priceDiff = (b.priceCop ?? -1) - (a.priceCop ?? -1);
+
+    if (priceDiff !== 0) {
+        return priceDiff;
+    }
+
     const aLandscape = a.imageOrientation === "landscape" ? 1 : 0;
     const bLandscape = b.imageOrientation === "landscape" ? 1 : 0;
 
-    if (aLandscape !== bLandscape) {
-        return aLandscape - bLandscape;
-    }
-
-    return rarityRank(b.rarity) - rarityRank(a.rarity);
+    return aLandscape - bLandscape;
 }
 
 function getCategoryQuickFilters(t: ShopText): Partial<
