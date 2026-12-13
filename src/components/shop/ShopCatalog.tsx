@@ -167,6 +167,50 @@ function rarityRank(rarity: string | undefined) {
     return RARITY_RANK[rarity.toUpperCase()] ?? 0;
 }
 
+/*
+ * Filter tiers from the owner's hierarchy. Slash-joined rarities share a
+ * tier (e.g. SC and SCR filter together); the dropdown always lists every
+ * tier — even with zero cards today — so future rarities (ZR, SGR, XR…)
+ * appear (disabled) until a card with that rarity is added.
+ */
+const RARITY_TIERS = [
+    { id: "ZR", label: "ZR / Z", codes: ["ZR", "Z"] },
+    { id: "SCR", label: "SC / SCR", codes: ["SC", "SCR"] },
+    { id: "SGR", label: "SGR", codes: ["SGR"] },
+    { id: "XR", label: "XR / USR / MTR", codes: ["XR", "USR", "MTR"] },
+    { id: "LSR", label: "LSR", codes: ["LSR"] },
+    {
+        id: "PTR",
+        label: "CR / PTR / FR / TGR",
+        codes: ["CR", "PTR", "FR", "TGR"],
+    },
+    { id: "UR", label: "UR", codes: ["UR"] },
+    { id: "HR", label: "HR", codes: ["HR"] },
+    { id: "TR", label: "TR", codes: ["TR"] },
+    { id: "SSR", label: "SSR", codes: ["SSR"] },
+    { id: "SR", label: "SR", codes: ["SR"] },
+    { id: "R", label: "R / N*", codes: ["R"] },
+] as const;
+
+function getRarityTierId(rarity: string | undefined) {
+    if (!rarity) {
+        return "";
+    }
+
+    const code = rarity.toUpperCase();
+
+    // N* tier: any rarity code starting with N (N, NR, …) groups with R.
+    if (code.startsWith("N")) {
+        return "R";
+    }
+
+    return (
+        RARITY_TIERS.find((tier) =>
+            (tier.codes as readonly string[]).includes(code),
+        )?.id ?? code
+    );
+}
+
 /** Featured listings first (the mystery packs), then manual group order, then portrait cards (landscape last), then rarest rarity, then highest price. */
 function compareForDisplay(a: ShopItem, b: ShopItem) {
     const aFeatured = a.featured ? 0 : 1;
@@ -609,15 +653,28 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
             }
 
             if (item.rarity) {
-                const rarity = item.rarity.toLocaleUpperCase();
+                const tierId = getRarityTierId(item.rarity);
 
-                counts.set(rarity, (counts.get(rarity) ?? 0) + 1);
+                counts.set(tierId, (counts.get(tierId) ?? 0) + 1);
             }
         });
 
-        return Array.from(counts.entries())
+        const knownTierIds = new Set<string>(
+            RARITY_TIERS.map((tier) => tier.id),
+        );
+        const unknownTiers = Array.from(counts.entries())
+            .filter(([tierId]) => !knownTierIds.has(tierId))
             .sort((a, b) => rarityRank(b[0]) - rarityRank(a[0]))
-            .map(([rarity, count]) => ({ rarity, count }));
+            .map(([id, count]) => ({ id, label: id, count }));
+
+        return [
+            ...RARITY_TIERS.map((tier) => ({
+                id: tier.id,
+                label: tier.label,
+                count: counts.get(tier.id) ?? 0,
+            })),
+            ...unknownTiers,
+        ];
     }, [
         cardBrand,
         category,
@@ -657,7 +714,7 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
 
             const matchesRarity =
                 selectedRarities.size === 0 ||
-                selectedRarities.has(normalizedRarity);
+                selectedRarities.has(getRarityTierId(normalizedRarity));
 
             const matchesSearch =
                 !normalizedQuery || searchText.includes(normalizedQuery);
@@ -813,7 +870,9 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
         selectedRarities.size === 0
             ? t.catalog.rarity.all
             : selectedRarities.size === 1
-              ? [...selectedRarities][0]
+              ? (RARITY_TIERS.find(
+                    (tier) => tier.id === [...selectedRarities][0],
+                )?.label ?? [...selectedRarities][0])
               : `${t.catalog.rarity.label} (${selectedRarities.size})`;
 
     // Close the rarity dropdown on outside click / Escape.
@@ -1539,26 +1598,38 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                         </label>
 
                                         {availableRarities.map(
-                                            ({ rarity, count }) => (
-                                                <label
-                                                    key={rarity}
-                                                    className="shop-rarity-dropdown__option"
-                                                >
-                                                    <input
-                                                        type="checkbox"
-                                                        checked={selectedRarities.has(
-                                                            rarity,
-                                                        )}
-                                                        onChange={() =>
-                                                            toggleRarity(rarity)
+                                            ({ id, label, count }) => {
+                                                const isChecked =
+                                                    selectedRarities.has(id);
+                                                const isDisabled =
+                                                    count === 0 && !isChecked;
+
+                                                return (
+                                                    <label
+                                                        key={id}
+                                                        className={
+                                                            isDisabled
+                                                                ? "shop-rarity-dropdown__option shop-rarity-dropdown__option--disabled"
+                                                                : "shop-rarity-dropdown__option"
                                                         }
-                                                    />
-                                                    <span>{rarity}</span>
-                                                    <span className="shop-rarity-dropdown__count">
-                                                        {count}
-                                                    </span>
-                                                </label>
-                                            ),
+                                                    >
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={isChecked}
+                                                            disabled={
+                                                                isDisabled
+                                                            }
+                                                            onChange={() =>
+                                                                toggleRarity(id)
+                                                            }
+                                                        />
+                                                        <span>{label}</span>
+                                                        <span className="shop-rarity-dropdown__count">
+                                                            {count}
+                                                        </span>
+                                                    </label>
+                                                );
+                                            },
                                         )}
 
                                         {selectedRarities.size > 0 ? (

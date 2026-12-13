@@ -8750,6 +8750,18 @@ button.contact-calendar__day:disabled {
   background: color-mix(in srgb, var(--wine) 18%, transparent);
 }
 
+.shop-rarity-dropdown__option--disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.shop-rarity-dropdown__button>span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .shop-rarity-dropdown__option input {
   accent-color: var(--rose);
 }
