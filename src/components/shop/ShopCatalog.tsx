@@ -834,7 +834,13 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
             0,
         );
 
-    const requestWhatsAppUrl = createWhatsAppUrl(requestItems, requestMode);
+    const hasIncompatibleRequestItems = requestItems.some(
+        ({ item }) => !canAddToRequest(item),
+    );
+
+    const requestWhatsAppUrl = hasIncompatibleRequestItems
+        ? null
+        : createWhatsAppUrl(requestItems, requestMode);
 
     const activeView = catalogViews.find((item) => item.value === view)!;
 
@@ -1115,37 +1121,6 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
         );
     }
 
-    function getCompatibleRequestEntries(
-        currentEntries: RequestEntry[],
-        nextMode: RequestMode,
-    ) {
-        return currentEntries.filter((entry) => {
-            const item = items.find(
-                (candidate) => candidate.id === entry.itemId,
-            );
-
-            if (!item) {
-                return false;
-            }
-
-            if (item.listingMode === "service") {
-                return nextMode === "purchase";
-            }
-
-            if (nextMode === "trade") {
-                return (
-                    item.listingMode === "trade" ||
-                    item.listingMode === "sale-or-trade"
-                );
-            }
-
-            return (
-                item.listingMode === "sale" ||
-                item.listingMode === "sale-or-trade"
-            );
-        });
-    }
-
     function canAddToRequest(item: ShopItem) {
         if (item.listingMode === "service") {
             return requestMode === "purchase";
@@ -1244,11 +1219,10 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
     }
 
     function changeRequestMode(nextMode: RequestMode) {
+        // Keep every entry: items that do not fit the new mode stay in
+        // the basket flagged as unavailable (see receipt item stamps)
+        // instead of being silently removed.
         setRequestMode(nextMode);
-
-        setRequestEntries((currentEntries) =>
-            getCompatibleRequestEntries(currentEntries, nextMode),
-        );
     }
 
     function clearRequestBasket() {
@@ -2159,24 +2133,22 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                 <div
                     className={
                         isRequestBasketOpen
-                            ? "shop-request-basket shop-request-basket--open"
+                            ? "shop-request-basket shop-request-basket--open shop-receipt"
                             : "shop-request-basket shop-request-basket--compact"
                     }
                     ref={requestBasketRef}
                 >
                     {isRequestBasketOpen ? (
                         <>
-                            <div className="shop-request-basket__summary">
-                                <span>
-                                    {requestMode === "purchase"
-                                        ? t.catalog.basket.requestList
-                                        : t.catalog.basket.tradeList}
+                            <div className="shop-receipt__card">
+                            <div className="shop-request-basket__summary shop-receipt__head">
+                                <span className="shop-receipt__title">
+                                    ~ {t.catalog.basket.receiptTitle} ~
                                 </span>
 
-                                <strong>
-                                    {requestTotalCount}{" "}
-                                    {requestTotalCount === 1 ? t.catalog.basket.itemCountOne : t.catalog.basket.itemCountMany}
-                                </strong>
+                                <span className="shop-receipt__shop">
+                                    {t.catalog.basket.receiptShop}
+                                </span>
                             </div>
 
                             <button
@@ -2187,31 +2159,7 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                             >
                                 ×
                             </button>
-                        </>
-                    ) : (
-                        <button
-                            className="shop-request-basket__cart-trigger"
-                            type="button"
-                            onClick={() => setIsRequestBasketOpen(true)}
-                            aria-label={
-                                requestTotalCount === 1
-                                    ? fillShopText(t.catalog.basket.openAriaOne, { n: requestTotalCount })
-                                    : fillShopText(t.catalog.basket.openAriaMany, { n: requestTotalCount })
-                            }
-                        >
-                            <span aria-hidden="true">🛒</span>
-
-                            <span
-                                className="shop-request-basket__cart-count"
-                                aria-hidden="true"
-                            >
-                                {requestTotalCount}
-                            </span>
-                        </button>
-                    )}
-
-                    {isRequestBasketOpen && (
-                        <div className="shop-request-basket__details">
+                            <div className="shop-request-basket__details">
                             <div className="shop-request-basket__mode">
                                 <span>{t.catalog.requestType.label}</span>
 
@@ -2227,7 +2175,7 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                             changeRequestMode("purchase")
                                         }
                                     >
-                                        {t.catalog.basket.purchase}
+                                        {t.catalog.basket.wantPurchase}
                                     </button>
 
                                     <button
@@ -2241,7 +2189,7 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                             changeRequestMode("trade")
                                         }
                                     >
-                                        {t.catalog.basket.trade}
+                                        {t.catalog.basket.wantTrade}
                                     </button>
                                 </div>
                             </div>
@@ -2251,27 +2199,78 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                     const inventory = getInventory(item);
                                     const isService =
                                         item.listingMode === "service";
+                                    const isUnavailableForMode =
+                                        !canAddToRequest(item);
 
                                     return (
                                         <div
-                                            className="shop-request-basket__item"
+                                            className={
+                                                isUnavailableForMode
+                                                    ? "shop-request-basket__item shop-receipt__item shop-receipt__item--unavailable"
+                                                    : "shop-request-basket__item shop-receipt__item"
+                                            }
                                             key={item.id}
                                         >
-                                            <div>
-                                                <strong>{item.name}</strong>
+                                            <Image
+                                                src={item.image}
+                                                alt=""
+                                                width={104}
+                                                height={136}
+                                                sizes="42px"
+                                                className="shop-receipt__thumb"
+                                            />
 
-                                                <span>
+                                            <div className="shop-receipt__item-texts">
+                                                <div className="shop-receipt__name-row">
+                                                    <strong>{item.name}</strong>
+
+                                                    <span
+                                                        className="shop-receipt__leader"
+                                                        aria-hidden="true"
+                                                    />
+                                                </div>
+
+                                                <span className="shop-receipt__subtitle">
                                                     {isService
-                                                        ? t.catalog.basket.serviceRequest
-                                                        : `${getPriceLabel(
-                                                            item,
-                                                            t,
-                                                            locale,
-                                                        )} · ${fillShopText(t.catalog.basket.inStockSuffix, { n: inventory.available })}`}
+                                                        ? item.generationOrSeries
+                                                        : [
+                                                              item.rarity,
+                                                              item.generationOrSeries,
+                                                          ]
+                                                              .filter(Boolean)
+                                                              .join(" · ")}
                                                 </span>
+
+                                                {isUnavailableForMode && (
+                                                    <span className="shop-receipt__not-available">
+                                                        {requestMode ===
+                                                        "trade"
+                                                            ? t.catalog.basket
+                                                                  .notAvailableTrade
+                                                            : t.catalog.basket
+                                                                  .notAvailablePurchase}
+                                                    </span>
+                                                )}
                                             </div>
 
-                                            <div className="shop-request-basket__item-actions">
+                                            <div className="shop-request-basket__item-actions shop-receipt__actions">
+                                                <span className="shop-receipt__line-price">
+                                                    {isService
+                                                        ? t.catalog.basket
+                                                              .serviceRequest
+                                                        : item.priceCop !==
+                                                            undefined
+                                                          ? formatCop(
+                                                                item.priceCop *
+                                                                    quantity,
+                                                                locale,
+                                                            )
+                                                          : getPriceLabel(
+                                                                item,
+                                                                t,
+                                                                locale,
+                                                            )}
+                                                </span>
                                                 {!isService && (
                                                     <div className="shop-quantity-control">
                                                         <button
@@ -2308,15 +2307,22 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                                     </div>
                                                 )}
 
-                                                <button
-                                                    className="shop-request-basket__remove"
-                                                    type="button"
-                                                    onClick={() =>
-                                                        removeFromRequest(item.id)
-                                                    }
-                                                >
-                                                    {t.catalog.basket.remove}
-                                                </button>
+                                                {isService && (
+                                                    <button
+                                                        className="shop-receipt__remove"
+                                                        type="button"
+                                                        aria-label={fillShopText(
+                                                            t.catalog.basket
+                                                                .removeItemAria,
+                                                            { name: item.name },
+                                                        )}
+                                                        onClick={() =>
+                                                            removeFromRequest(item.id)
+                                                        }
+                                                    >
+                                                        ×
+                                                    </button>
+                                                )}
                                             </div>
                                         </div>
                                     );
@@ -2324,39 +2330,131 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                             </div>
 
                             {requestMode === "purchase" && requestSubtotal > 0 && (
-                                <p className="shop-request-basket__subtotal">
-                                    {fillShopText(t.catalog.basket.subtotal, {
-                                        amount: formatCop(requestSubtotal, locale),
-                                    })}
-                                </p>
+                                <div className="shop-receipt__totals">
+                                    <p className="shop-receipt__total-row">
+                                        <span>
+                                            {
+                                                t.catalog.basket
+                                                    .subtotalLabel
+                                            }
+                                        </span>
+                                        <span
+                                            className="shop-receipt__leader"
+                                            aria-hidden="true"
+                                        />
+                                        <strong>
+                                            {formatCop(
+                                                requestSubtotal,
+                                                locale,
+                                            )}{" "}
+                                            COP
+                                        </strong>
+                                    </p>
+
+                                    <p className="shop-receipt__total-row shop-receipt__total-row--muted">
+                                        <span>
+                                            {t.catalog.basket.shippingLabel}
+                                        </span>
+                                        <span
+                                            className="shop-receipt__leader"
+                                            aria-hidden="true"
+                                        />
+                                        <span>
+                                            {t.catalog.basket.shippingTbd}
+                                        </span>
+                                    </p>
+                                </div>
                             )}
 
                             <p className="shop-request-basket__note">
                                 {t.catalog.basket.note}
                             </p>
 
-                            <div className="shop-request-basket__footer">
-                                <button
-                                    className="shop-request-basket__clear"
-                                    type="button"
-                                    onClick={clearRequestBasket}
-                                >
-                                    {t.catalog.basket.clear}
-                                </button>
+                            <div className="shop-receipt__cutline" aria-hidden="true">
+                                <span className="shop-receipt__stamp">
+                                    {t.catalog.basket.receiptStamp}
+                                </span>
+                                <span className="shop-receipt__scissors">✂</span>
+                            </div>
 
+                            <div className="shop-request-basket__footer">
                                 {requestWhatsAppUrl && (
                                     <a
-                                        className="archive-action-link"
+                                        className="archive-action-link shop-receipt__send"
                                         href={requestWhatsAppUrl}
                                         target="_blank"
                                         rel="noreferrer"
                                     >
-                                        {t.catalog.basket.send}
+                                        {t.catalog.basket.sendOrder}
                                         <span aria-hidden="true">↗</span>
                                     </a>
                                 )}
+
+                                <button
+                                    className="shop-request-basket__clear shop-receipt__clear"
+                                    type="button"
+                                    onClick={clearRequestBasket}
+                                >
+                                    {t.catalog.basket.clearOrder}
+                                </button>
                             </div>
                         </div>
+                        </div>
+
+                        <button
+                            className="shop-request-basket__cart-trigger"
+                            type="button"
+                            onClick={() => setIsRequestBasketOpen(false)}
+                            aria-label={t.catalog.basket.minimizeAria}
+                        >
+                            <svg
+                                className="shop-request-basket__cart-icon"
+                                viewBox="0 0 455 455"
+                                fill="currentColor"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <path d="M340.57,254.053c-54.826,0-99.429,44.604-99.429,99.43s44.604,99.43,99.429,99.43S440,408.308,440,353.482S395.396,254.053,340.57,254.053z M402.07,368.482h-123v-30h123V368.482z" />
+                                <path d="M387.657,122.734L261.909,2.088l-20.77,21.648l103.185,98.999H110.273L211.99,23.657l-20.933-21.49L67.277,122.734H0v30h33.296l28.572,183.831c2.656,17.091,18.981,31.074,36.276,31.074h113.775c-0.508-4.651-0.777-9.372-0.777-14.156c0-71.368,58.062-129.43,129.429-129.43c24.222,0,46.906,6.694,66.313,18.321l14.693-89.639H455v-30H387.657z" />
+                            </svg>
+
+                            <span
+                                className="shop-request-basket__cart-count"
+                                aria-hidden="true"
+                            >
+                                {requestTotalCount}
+                            </span>
+                        </button>
+                        </>
+                    ) : (
+                        <button
+                            className="shop-request-basket__cart-trigger"
+                            type="button"
+                            onClick={() => setIsRequestBasketOpen(true)}
+                            aria-label={
+                                requestTotalCount === 1
+                                    ? fillShopText(t.catalog.basket.openAriaOne, { n: requestTotalCount })
+                                    : fillShopText(t.catalog.basket.openAriaMany, { n: requestTotalCount })
+                            }
+                        >
+                            <svg
+                                className="shop-request-basket__cart-icon"
+                                viewBox="0 0 455 455"
+                                fill="currentColor"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <path d="M340.57,254.053c-54.826,0-99.429,44.604-99.429,99.43s44.604,99.43,99.429,99.43S440,408.308,440,353.482S395.396,254.053,340.57,254.053z M402.07,368.482h-46.5v46.5h-30v-46.5h-46.5v-30h46.5v-46.5h30v46.5h46.5V368.482z" />
+                                <path d="M387.657,122.734L261.909,2.088l-20.77,21.648l103.185,98.999H110.273L211.99,23.657l-20.933-21.49L67.277,122.734H0v30h33.296l28.572,183.831c2.656,17.091,18.981,31.074,36.276,31.074h113.775c-0.508-4.651-0.777-9.372-0.777-14.156c0-71.368,58.062-129.43,129.429-129.43c24.222,0,46.906,6.694,66.313,18.321l14.693-89.639H455v-30H387.657z" />
+                            </svg>
+
+                            <span
+                                className="shop-request-basket__cart-count"
+                                aria-hidden="true"
+                            >
+                                {requestTotalCount}
+                            </span>
+                        </button>
                     )}
                 </div>
             )}

@@ -10804,7 +10804,12 @@ html {
 
 /* Floating cart button */
 .shop-request-basket__cart-trigger {
-  position: relative;
+  /* Fixed in the same viewport corner in both states, so the icon
+     never shifts position when the receipt opens/closes */
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.35rem);
+  bottom: clamp(0.75rem, 2vw, 1.35rem);
+  z-index: 61;
   display: inline-grid;
   width: 3.2rem;
   height: 3.2rem;
@@ -11008,6 +11013,423 @@ html {
   width: 0.55rem;
 }
 
+/* Receipt redesign of the open basket: a paper-receipt card anchored
+   above the floating cart button (bottom-right), not a centered panel */
+/* Open state: transparent wrapper anchored at the bottom-right corner;
+   the receipt card sits above the always-visible cart button */
+.shop-request-basket--open.shop-receipt {
+  right: clamp(0.65rem, 2vw, 1.25rem);
+  /* Sit above the fixed cart button (its height + the flex gap) */
+  bottom: calc(clamp(0.75rem, 2vw, 1.35rem) + 3.8rem);
+  left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  width: min(24rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  /* No shadow at all (owner decision): the serrated clip silhouette
+     against the page background is definition enough */
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* Sawtooth tear edges (clip-path): the notches are transparent, so the
+   page behind the receipt shows through them */
+.shop-receipt__card {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  max-height: min(72vh, 42rem);
+  overflow-y: auto;
+  padding: 1rem 1.05rem 0.85rem;
+  /* Outline ONLY on the sides: a top/bottom border would draw a
+     straight line visible between the serrated teeth */
+  border-top: 0;
+  border-right: 1px solid var(--border-bright);
+  border-bottom: 0;
+  border-left: 1px solid var(--border-bright);
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--wine) 22%, transparent),
+      transparent 60%),
+    repeating-linear-gradient(0deg,
+      transparent 0 3px,
+      color-mix(in srgb, var(--rose-light) 4%, transparent) 3px 4px),
+    var(--panel);
+  /* No shadows on the card itself: an outer shadow would be clipped
+     by the serrated clip-path and an inset one draws a straight line
+     under the teeth; the wrapper's tight drop-shadow follows the
+     serrated silhouette instead */
+  box-shadow: none;
+  clip-path: polygon(0 8px, 2% 0, 4% 8px, 6% 0, 8% 8px, 10% 0, 12% 8px, 14% 0, 16% 8px, 18% 0, 20% 8px, 22% 0, 24% 8px, 26% 0, 28% 8px, 30% 0, 32% 8px, 34% 0, 36% 8px, 38% 0, 40% 8px, 42% 0, 44% 8px, 46% 0, 48% 8px, 50% 0, 52% 8px, 54% 0, 56% 8px, 58% 0, 60% 8px, 62% 0, 64% 8px, 66% 0, 68% 8px, 70% 0, 72% 8px, 74% 0, 76% 8px, 78% 0, 80% 8px, 82% 0, 84% 8px, 86% 0, 88% 8px, 90% 0, 92% 8px, 94% 0, 96% 8px, 98% 0, 100% 8px, 100% calc(100% - 8px), 98% 100%, 96% calc(100% - 8px), 94% 100%, 92% calc(100% - 8px), 90% 100%, 88% calc(100% - 8px), 86% 100%, 84% calc(100% - 8px), 82% 100%, 80% calc(100% - 8px), 78% 100%, 76% calc(100% - 8px), 74% 100%, 72% calc(100% - 8px), 70% 100%, 68% calc(100% - 8px), 66% 100%, 64% calc(100% - 8px), 62% 100%, 60% calc(100% - 8px), 58% 100%, 56% calc(100% - 8px), 54% 100%, 52% calc(100% - 8px), 50% 100%, 48% calc(100% - 8px), 46% 100%, 44% calc(100% - 8px), 42% 100%, 40% calc(100% - 8px), 38% 100%, 36% calc(100% - 8px), 34% 100%, 32% calc(100% - 8px), 30% 100%, 28% calc(100% - 8px), 26% 100%, 24% calc(100% - 8px), 22% 100%, 20% calc(100% - 8px), 18% 100%, 16% calc(100% - 8px), 14% 100%, 12% calc(100% - 8px), 10% 100%, 8% calc(100% - 8px), 6% 100%, 4% calc(100% - 8px), 2% 100%, 0 calc(100% - 8px));
+}
+
+.shop-receipt .shop-request-basket__summary {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  margin-bottom: 0.85rem;
+  padding-right: 2.1rem;
+  text-align: center;
+}
+
+/* Close (×) without a box, vertically centered on the receipt title */
+.shop-receipt__card .shop-request-basket__close {
+  top: 0.84rem;
+  right: 0.85rem;
+  border: 0;
+  background: transparent;
+}
+
+.shop-receipt__card .shop-request-basket__close:hover,
+.shop-receipt__card .shop-request-basket__close:focus-visible {
+  border-color: transparent;
+  background: transparent;
+}
+
+.shop-receipt__title {
+  color: var(--rose);
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--rose-light) 13%, transparent);
+}
+
+.shop-request-basket__cart-icon {
+  display: block;
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.shop-receipt__shop {
+  color: var(--muted);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.shop-receipt .shop-request-basket__details {
+  gap: 0.85rem;
+  padding-top: 0.85rem;
+}
+
+.shop-receipt .shop-request-basket__mode > span {
+  display: none;
+}
+
+.shop-receipt .shop-request-basket__mode .shop-request-mode__button {
+  flex: 1 1 0;
+  border-radius: 999px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.62rem;
+}
+
+.shop-receipt .shop-request-basket__items {
+  gap: 0;
+}
+
+.shop-receipt .shop-request-basket__item {
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.6rem 0;
+}
+
+.shop-receipt .shop-request-basket__item:last-child {
+  border-bottom: 0;
+}
+
+.shop-receipt__thumb {
+  width: 2.6rem;
+  height: 3.4rem;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: var(--media-surface);
+}
+
+.shop-receipt__item-texts {
+  /* Positioning context (and size container) for the unavailable stamp,
+     so it centers on the text column only and scales to its width */
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  min-width: 0;
+  gap: 0.18rem;
+}
+
+.shop-receipt__name-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.shop-receipt .shop-request-basket__item strong {
+  color: var(--text);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.shop-receipt .shop-receipt__leader {
+  flex: 1;
+  min-width: 1.2rem;
+  height: 0;
+  align-self: center;
+  margin-top: 0;
+  border-bottom: 2px dotted
+    color-mix(in srgb, var(--muted) 45%, transparent);
+}
+
+/* In the item name row the leader aligns to the FIRST line's middle,
+   even when a long name wraps to two lines */
+.shop-receipt__name-row .shop-receipt__leader {
+  align-self: flex-start;
+  margin-top: 0.55em;
+}
+
+.shop-receipt .shop-receipt__line-price {
+  flex: none;
+  margin-top: 0;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.shop-receipt .shop-receipt__subtitle {
+  margin-top: 0.18rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.shop-receipt .shop-receipt__item--unavailable {
+  position: relative;
+  /* Full-bleed band: stretch across the whole invoice width (into the
+     card's side padding) while the padding keeps content aligned */
+  margin-inline: -1.05rem;
+  padding: 0.6rem 1.05rem;
+  background: color-mix(in srgb, var(--rose) 16%, transparent);
+  box-shadow: inset 3px 0 0 var(--rose);
+}
+
+.shop-receipt__item--unavailable strong {
+  color: var(--rose-light);
+}
+
+.shop-receipt .shop-receipt__not-available {
+  /* Stamp overlaid on top of the item text (out of flow), centered on
+     the text column and sized to fit it, so it never reaches the
+     thumbnail or the quantity buttons */
+  position: absolute;
+  top: calc(50% - 3px);
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  pointer-events: none;
+  max-width: 100%;
+  border: 2px solid var(--rose);
+  border-radius: 0.4rem;
+  padding: 0.3em 0.7em;
+  background: color-mix(in srgb, var(--wine) 72%, var(--panel));
+  color: var(--rose-light);
+  font-size: 0.52rem;
+  font-size: clamp(0.34rem, 4.3cqw, 0.58rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.shop-receipt__actions {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.shop-receipt .shop-quantity-control button {
+  width: 1.85rem;
+  height: 1.85rem;
+  font-size: 0.85rem;
+}
+
+.shop-receipt .shop-quantity-control span {
+  min-width: 1.6rem;
+  height: 1.85rem;
+}
+
+.shop-receipt__remove {
+  border: 0;
+  padding: 0.1rem 0.35rem;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.shop-receipt__remove:hover,
+.shop-receipt__remove:focus-visible {
+  color: var(--rose-light);
+  outline: none;
+}
+
+.shop-receipt__totals {
+  display: grid;
+  gap: 0.35rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.7rem;
+}
+
+.shop-receipt__total-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.shop-receipt__total-row strong {
+  color: var(--text);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.shop-receipt__total-row--muted {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.shop-receipt__total-row--muted span:last-child {
+  font-weight: 600;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.shop-receipt .shop-request-basket__note {
+  color: var(--status-open);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.shop-receipt__cutline {
+  position: relative;
+  /* Extra air on both sides of the tear line (on top of the grid gap)
+     so the stamp never touches the note above or the button below */
+  margin: 0.95rem 0;
+  border-top: 1px dashed var(--line);
+}
+
+.shop-receipt__scissors {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-50%);
+  padding-right: 0.45rem;
+  /* Transparent: the paper texture and cut line pass underneath */
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.shop-receipt__stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translateY(-50%) rotate(-6deg);
+  margin: 0;
+  border: 2px solid var(--rose);
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  color: var(--rose-light);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+.shop-receipt .shop-request-basket__footer {
+  flex-direction: column;
+  align-items: stretch;
+  /* Compact bottom strip: with the clear button's top padding, the
+     space above "Vaciar carrito" matches the reduced space below it
+     (both measured to the tear-valley base, triangles excluded),
+     keeping the text vertically centered in the strip */
+  gap: 0.45rem;
+}
+
+.shop-receipt .shop-receipt__send {
+  flex: none;
+  width: 100%;
+  justify-content: center;
+  min-height: 2.9rem;
+  border-color: #e39bb2;
+  border-radius: 0.55rem;
+  background: #e39bb2;
+  color: #571126;
+  font-size: 0.78rem;
+}
+
+/* Same hover treatment as the rest of the site's action links
+   (.archive-action-link:hover): wine hover surface, light text,
+   soft outer ring and a slight lift; the ↗ arrow shifts too */
+.shop-receipt .shop-receipt__send:hover,
+.shop-receipt .shop-receipt__send:focus-visible {
+  border-color: var(--border-bright);
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--wine) 38%, transparent),
+      transparent 72%),
+    var(--tab-hover);
+  color: var(--rose-light);
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--rose-light) 26%, transparent),
+    0 0 0 0.14rem color-mix(in srgb, var(--border-bright) 15%, transparent),
+    0 0.18rem 0 color-mix(in srgb, var(--spotify-vinyl-shadow) 38%, transparent);
+  transform: translateY(-0.05rem);
+}
+
+.shop-receipt .shop-receipt__clear {
+  flex: none;
+  align-self: center;
+  min-height: 0;
+  border: 0;
+  padding: 0.15rem 0.4rem;
+  background: none;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: none;
+  text-decoration: underline;
+}
+
+.shop-receipt .shop-receipt__clear:hover,
+.shop-receipt .shop-receipt__clear:focus-visible {
+  border-color: transparent;
+  background: none;
+  color: var(--rose-light);
+}
+
 /* Responsive */
 @media (max-width: 680px) {
   .shop-catalog-pagination__controls {
@@ -11052,6 +11474,8 @@ html {
   }
 
   .shop-request-basket__cart-trigger {
+    right: 0.72rem;
+    bottom: 0.72rem;
     width: 3rem;
     height: 3rem;
   }
