@@ -359,6 +359,10 @@ const shopEn = {
             clear: "CLEAR REQUEST",
             send: "SEND REQUEST ON WHATSAPP",
             minimizeAria: "Minimize request basket",
+            openAriaEmpty: "Open request list (empty cart)",
+            emptyTitle: "Your cart is empty",
+            emptyCopy:
+                "You have not added anything yet. Browse the catalog and tap “Add to basket” on anything you like.",
             openAriaOne: "Open request list with {n} item",
             openAriaMany: "Open request list with {n} items",
             removeOneAria: "Remove one {name}",
@@ -747,6 +751,10 @@ const shopEs: ShopText = {
             clear: "VACIAR LA SOLICITUD",
             send: "ENVIAR SOLICITUD POR WHATSAPP",
             minimizeAria: "Minimizar la lista de solicitud",
+            openAriaEmpty: "Abrir la lista de solicitud (carrito vacío)",
+            emptyTitle: "Tu carrito está vacío",
+            emptyCopy:
+                "Aún no agregaste nada. Explora el catálogo y toca «Añadir a la cesta» en lo que te guste.",
             openAriaOne: "Abrir la lista de solicitud con {n} artículo",
             openAriaMany: "Abrir la lista de solicitud con {n} artículos",
             removeOneAria: "Quitar uno: {name}",

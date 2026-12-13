@@ -2129,7 +2129,7 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                 )}
             </div>
 
-            {view === "available" && requestTotalCount > 0 && (
+            {(
                 <div
                     className={
                         isRequestBasketOpen
@@ -2159,6 +2159,19 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                             >
                                 ×
                             </button>
+
+                            {requestTotalCount === 0 ? (
+                                <div
+                                    className="shop-receipt__empty"
+                                    role="status"
+                                >
+                                    <strong>
+                                        {t.catalog.basket.emptyTitle}
+                                    </strong>
+                                    <p>{t.catalog.basket.emptyCopy}</p>
+                                </div>
+                            ) : (
+                                <>
                             <div className="shop-request-basket__details">
                             <div className="shop-request-basket__mode">
                                 <span>{t.catalog.requestType.label}</span>
@@ -2399,6 +2412,8 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                 </button>
                             </div>
                         </div>
+                                </>
+                            )}
                         </div>
 
                         <button
@@ -2432,9 +2447,11 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                             type="button"
                             onClick={() => setIsRequestBasketOpen(true)}
                             aria-label={
-                                requestTotalCount === 1
-                                    ? fillShopText(t.catalog.basket.openAriaOne, { n: requestTotalCount })
-                                    : fillShopText(t.catalog.basket.openAriaMany, { n: requestTotalCount })
+                                requestTotalCount === 0
+                                    ? t.catalog.basket.openAriaEmpty
+                                    : requestTotalCount === 1
+                                      ? fillShopText(t.catalog.basket.openAriaOne, { n: requestTotalCount })
+                                      : fillShopText(t.catalog.basket.openAriaMany, { n: requestTotalCount })
                             }
                         >
                             <svg
