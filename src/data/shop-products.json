@@ -6032,7 +6032,7 @@
     "backImage": "/images/shop/cards/rainbow-4/ch04-fr-018l1-back.webp",
     "alt": "Front of Kayou FR Cheese Sandwich card CH04-FR-018L1",
     "backAlt": "Back of Kayou FR Cheese Sandwich card CH04-FR-018L1",
-    "groupOrder": 6
+    "groupOrder": 5
   },
   {
     "category": "pony",
@@ -6143,7 +6143,7 @@
     "backImage": "/images/shop/cards/moon-11/hy11-hr-019l3-back-v2.webp",
     "alt": "Front of Kayou Moon 11 HR lenticular Starlight Glimmer and Trixie card HY11-HR-019L3",
     "backAlt": "Back of Kayou Moon 11 HR lenticular Starlight Glimmer and Trixie card HY11-HR-019L3",
-    "groupOrder": 3
+    "groupOrder": 6
   },
   {
     "category": "card",
@@ -6882,7 +6882,7 @@
       "pear-butter",
       "sr"
     ],
-    "groupOrder": 4
+    "groupOrder": 3
   },
   {
     "id": "NVC-CRD-154",
@@ -6919,7 +6919,7 @@
       "bright-mac",
       "sr"
     ],
-    "groupOrder": 5
+    "groupOrder": 4
   },
   {
     "id": "NVC-CRD-155",
@@ -6957,7 +6957,7 @@
       "fluttershy",
       "hr"
     ],
-    "groupOrder": 2
+    "groupOrder": 3
   },
   {
     "id": "NVC-CRD-156",
@@ -6995,7 +6995,7 @@
       "princess-celestia",
       "r"
     ],
-    "groupOrder": 3
+    "groupOrder": 4
   },
   {
     "id": "NVC-CRD-157",
@@ -7032,7 +7032,7 @@
       "princess-luna",
       "hr"
     ],
-    "groupOrder": 4
+    "groupOrder": 2
   },
   {
     "id": "NVC-CRD-158",
@@ -7070,7 +7070,7 @@
     ],
     "imageOrientation": "landscape",
     "reservationGroupId": "reservation-003",
-    "groupOrder": 1
+    "groupOrder": 2
   },
   {
     "id": "NVC-CRD-159",
@@ -7107,7 +7107,7 @@
       "sr"
     ],
     "reservationGroupId": "reservation-003",
-    "groupOrder": 2
+    "groupOrder": 1
   },
   {
     "id": "NVC-CRD-160",

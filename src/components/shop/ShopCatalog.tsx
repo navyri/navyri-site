@@ -53,6 +53,85 @@ type CatalogPage = {
     listingCount: number;
 };
 
+/* Presentation strategy per product type: each kind chooses how its
+   visual is framed, while name/price/stock/buttons stay shared.
+   - "card-toploader": Kayou cards inside a rigid toploader with label
+   - "pack": starter packs keep their current look
+   - "photo": ponies / handmade / clothing flip between their photos
+   - "service": single image, no flip */
+type ProductPresentation = "card-toploader" | "pack" | "photo" | "service";
+
+function getProductPresentation(item: ShopItem): ProductPresentation {
+    if (item.category === "service") {
+        return "service";
+    }
+
+    if (item.id.startsWith("NVC-LOT-")) {
+        return "pack";
+    }
+
+    if (item.category === "card") {
+        return "card-toploader";
+    }
+
+    return "photo";
+}
+
+/* Collector label stuck on the toploader: name · rarity on the first
+   line, series · condition on the second (mirrors the reference) */
+function ToploaderLabel({ item }: { item: ShopItem }) {
+    const series = item.generationOrSeries.replace(/^Kayou\s*·\s*/, "");
+    const condition =
+        item.condition === "Recién sacada del sobre"
+            ? "Recién sacada"
+            : item.condition.length > 42
+              ? ""
+              : item.condition;
+
+    if (item.id.startsWith("NVC-LOT-")) {
+        const contents = item.id === "NVC-LOT-001" ? "15 R + 3 SR" : "15 R";
+        const packTitle = item.name
+            .replace(/^Kayou\s+/i, "")
+            .replace(/\s+Kayou\s+/i, " ")
+            .replace(/\s+(Cartas|Cards)\s*$/i, "")
+            .replace(/\s*[—-]\s*/, " · ")
+            .trim();
+
+        return (
+            <span className="shop-toploader-label" aria-hidden="true">
+                <span className="shop-toploader-label__title">
+                    {packTitle}
+                </span>
+
+                <span className="shop-toploader-label__meta">
+                    {[contents, condition].filter(Boolean).join(" · ")}
+                </span>
+            </span>
+        );
+    }
+
+    return (
+        <span className="shop-toploader-label" aria-hidden="true">
+            <span className="shop-toploader-label__title">
+                {item.rarity ? (
+                    <>
+                        <strong>{item.rarity}</strong> ·{" "}
+                        <span className="shop-toploader-label__name">
+                            {item.name}
+                        </span>
+                    </>
+                ) : (
+                    item.name
+                )}
+            </span>
+
+            <span className="shop-toploader-label__meta">
+                {[series, condition].filter(Boolean).join(" · ")}
+            </span>
+        </span>
+    );
+}
+
 const ITEMS_PER_PAGE = 12;
 
 function getCatalogViews(t: ShopText): Array<{
@@ -1101,6 +1180,31 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
         });
     }
 
+    /* Toploader gloss follows the pointer (light only — the card
+       itself never tilts, so the movement stays straight/realistic) */
+    function moveToploaderGloss(event: {
+        currentTarget: HTMLElement;
+        clientX: number;
+        clientY: number;
+    }) {
+        const rect = event.currentTarget.getBoundingClientRect();
+
+        if (rect.width === 0 || rect.height === 0) {
+            return;
+        }
+
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+        event.currentTarget.style.setProperty("--plastic-x", `${x}%`);
+        event.currentTarget.style.setProperty("--plastic-y", `${y}%`);
+    }
+
+    function resetToploaderGloss(event: { currentTarget: HTMLElement }) {
+        event.currentTarget.style.setProperty("--plastic-x", "50%");
+        event.currentTarget.style.setProperty("--plastic-y", "50%");
+    }
+
     function showPreviousSaleReference() {
         if (saleReferences.length < 2) {
             return;
@@ -1265,6 +1369,9 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
     const selectedItemInventory = selectedItem
         ? getInventory(selectedItem)
         : null;
+    const selectedIsToploaderCard =
+        selectedItem !== null &&
+        getProductPresentation(selectedItem) === "card-toploader";
 
     return (
         <>
@@ -1739,6 +1846,11 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                                     const canFlip = Boolean(
                                                         item.backImage,
                                                     );
+                                                    const presentation =
+                                                        getProductPresentation(item);
+                                                    const isToploaderCard =
+                                                        presentation ===
+                                                        "card-toploader";
                                                     const isFlipped =
                                                         flippedItemIds.has(item.id);
                                                     const viewQuantity =
@@ -1750,6 +1862,12 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                                     const itemCanBeAdded =
                                                         view === "available" &&
                                                         canAddToRequest(item);
+                                                    const showCardPrice =
+                                                        view === "available" &&
+                                                        requestMode ===
+                                                            "purchase" &&
+                                                        item.category ===
+                                                            "card";
 
                                                     const requestButtonLabel =
                                                         item.listingMode ===
@@ -1784,6 +1902,16 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                                                             : fillShopText(t.catalog.card.showReverseAria, { name: item.name })
                                                                     }
                                                                     onClick={() => toggleGridCard(item)}
+                                                                    onPointerMove={
+                                                                        isToploaderCard
+                                                                            ? moveToploaderGloss
+                                                                            : undefined
+                                                                    }
+                                                                    onPointerLeave={
+                                                                        isToploaderCard
+                                                                            ? resetToploaderGloss
+                                                                            : undefined
+                                                                    }
                                                                 >
                                                                     <span
                                                                         className={
@@ -1793,86 +1921,140 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                                                                 item.imageOrientation === "landscape"
                                                                                     ? "shop-grid-card-flip__inner--landscape"
                                                                                     : "",
+                                                                                isToploaderCard
+                                                                                    ? "shop-grid-card-flip__inner--toploader"
+                                                                                    : "",
+                                                                                !isToploaderCard
+                                                                                    ? "shop-grid-card-flip__inner--labeled"
+                                                                                    : "",
                                                                             ]
                                                                                 .filter(Boolean)
                                                                                 .join(" ")
                                                                         }
                                                                     >
-                                                                        <span className="shop-grid-card-flip__face shop-grid-card-flip__face--front">
-                                                                            <Image
-                                                                                src={
-                                                                                    item.image
-                                                                                }
-                                                                                alt={item.alt}
-                                                                                width={item.imageOrientation === "landscape" ? 1063 : 768}
-                                                                                height={item.imageOrientation === "landscape" ? 768 : 1063}
-                                                                                sizes="(max-width: 680px) 44vw, (max-width: 920px) 30vw, 300px"
-                                                                                className="shop-grid-card-flip__image"
+                                                                        <span
+                                                                            className={
+                                                                                isToploaderCard
+                                                                                    ? "shop-grid-card-flip__face shop-grid-card-flip__face--front shop-grid-card-flip__face--toploader-front"
+                                                                                    : "shop-grid-card-flip__face shop-grid-card-flip__face--front shop-grid-card-flip__face--labeled"
+                                                                            }
+                                                                        >
+                                                                            <ToploaderLabel
+                                                                                item={item}
                                                                             />
 
-                                                                            {view ===
-                                                                                "available" &&
-                                                                                requestMode ===
-                                                                                    "purchase" &&
-                                                                                item.category ===
-                                                                                    "card" && (
-                                                                                    <span className="shop-card__price-badge">
-                                                                                        {getPriceLabel(
-                                                                                            item,
-                                                                                            t,
-                                                                                            locale,
-                                                                                        )}
+                                                                            <span
+                                                                                className="shop-flip-badge"
+                                                                                aria-hidden="true"
+                                                                            >
+                                                                                ↻
+                                                                            </span>
+
+                                                                            <span className="shop-toploader-media">
+                                                                                <Image
+                                                                                    src={item.image}
+                                                                                            alt={item.alt}
+                                                                                            width={item.imageOrientation === "landscape" ? 1063 : 768}
+                                                                                            height={item.imageOrientation === "landscape" ? 768 : 1063}
+                                                                                            sizes="(max-width: 680px) 44vw, (max-width: 920px) 30vw, 300px"
+                                                                                            className={
+                                                                                                item.imageOrientation === "landscape"
+                                                                                                    ? "shop-toploader-image shop-toploader-image--contain"
+                                                                                                    : "shop-toploader-image"
+                                                                                            }
+                                                                                        />
                                                                                     </span>
-                                                                                )}
+
                                                                         </span>
 
-                                                                        <span className="shop-grid-card-flip__face shop-grid-card-flip__face--back">
-                                                                            <Image
-                                                                                src={
-                                                                                    item.backImage!
-                                                                                }
-                                                                                alt={
-                                                                                    item.backAlt ??
-                                                                                    fillShopText(t.catalog.card.reverseOf, { name: item.name })
-                                                                                }
-                                                                                width={item.imageOrientation === "landscape" ? 1063 : 768}
-                                                                                height={item.imageOrientation === "landscape" ? 768 : 1063}
-                                                                                sizes="(max-width: 680px) 44vw, (max-width: 920px) 30vw, 300px"
-                                                                                className="shop-grid-card-flip__image"
-                                                                            />
+                                                                        <span
+                                                                            className={
+                                                                                isToploaderCard
+                                                                                    ? "shop-grid-card-flip__face shop-grid-card-flip__face--back shop-grid-card-flip__face--toploader-back"
+                                                                                    : "shop-grid-card-flip__face shop-grid-card-flip__face--back shop-grid-card-flip__face--labeled"
+                                                                            }
+                                                                        >
+                                                                                    <ToploaderLabel
+                                                                                        item={item}
+                                                                                    />
+
+                                                                                    <span className="shop-toploader-media">
+                                                                                    <Image
+                                                                                        src={item.backImage!}
+                                                                                        alt={
+                                                                                            item.backAlt ??
+                                                                                            fillShopText(t.catalog.card.reverseOf, { name: item.name })
+                                                                                        }
+                                                                                        width={item.imageOrientation === "landscape" ? 1063 : 768}
+                                                                                        height={item.imageOrientation === "landscape" ? 768 : 1063}
+                                                                                        sizes="(max-width: 680px) 44vw, (max-width: 920px) 30vw, 300px"
+                                                                                        className={
+                                                                                            item.imageOrientation === "landscape"
+                                                                                                ? "shop-toploader-image shop-toploader-image--contain"
+                                                                                                : "shop-toploader-image"
+                                                                                        }
+                                                                                    />
+                                                                                </span>
+
                                                                         </span>
                                                                     </span>
                                                                 </button>
                                                             ) : (
-                                                                <div className="shop-card__image-wrap">
-                                                                    <Image
-                                                                        src={item.image}
-                                                                        alt={item.alt}
-                                                                        width={item.imageOrientation === "landscape" ? 1063 : 768}
-                                                                        height={item.imageOrientation === "landscape" ? 768 : 1063}
-                                                                        sizes="(max-width: 680px) 44vw, (max-width: 920px) 30vw, 300px"
-                                                                        className="shop-card__image"
-                                                                    />
+                                                                <div
+                                                                    className={
+                                                                        isToploaderCard
+                                                                            ? "shop-card__image-wrap shop-card__image-wrap--toploader"
+                                                                            : "shop-card__image-wrap shop-card__image-wrap--labeled"
+                                                                    }
+                                                                    onPointerMove={
+                                                                        isToploaderCard
+                                                                            ? moveToploaderGloss
+                                                                            : undefined
+                                                                    }
+                                                                    onPointerLeave={
+                                                                        isToploaderCard
+                                                                            ? resetToploaderGloss
+                                                                            : undefined
+                                                                    }
+                                                                >
+                                                                            <ToploaderLabel
+                                                                                item={item}
+                                                                            />
 
-                                                                    {view ===
-                                                                        "available" &&
-                                                                        requestMode ===
-                                                                            "purchase" &&
-                                                                        item.category ===
-                                                                            "card" && (
-                                                                            <span className="shop-card__price-badge">
+                                                                            <span className="shop-toploader-media">
+                                                                                <Image
+                                                                                    src={item.image}
+                                                                                    alt={item.alt}
+                                                                                    width={item.imageOrientation === "landscape" ? 1063 : 768}
+                                                                                    height={item.imageOrientation === "landscape" ? 768 : 1063}
+                                                                                    sizes="(max-width: 680px) 44vw, (max-width: 920px) 30vw, 300px"
+                                                                                    className={
+                                                                                        item.imageOrientation === "landscape"
+                                                                                            ? "shop-toploader-image shop-toploader-image--contain"
+                                                                                            : "shop-toploader-image"
+                                                                                    }
+                                                                                />
+                                                                            </span>
+
+                                                                </div>
+                                                            )}
+
+                                                            {!group.isGrouped ? (
+                                                                <>
+                                                                    <div className="shop-card__meta-row">
+                                                                        {showCardPrice ? (
+                                                                            <span className="shop-card__price">
                                                                                 {getPriceLabel(
                                                                                     item,
                                                                                     t,
                                                                                     locale,
                                                                                 )}
                                                                             </span>
+                                                                        ) : (
+                                                                            <span aria-hidden="true" />
                                                                         )}
-                                                                </div>
-                                                            )}
 
-                                                            <div className="shop-card__status-row">
-                                                                <span className="shop-card__stock">
+                                                                        <span className="shop-card__stock">
                                                                     {item.listingMode ===
                                                                         "service"
                                                                         ? t.catalog.card.requestOpen
@@ -1885,23 +2067,28 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                                                                 : item.listingMode === "trade"
                                                                                     ? fillShopText(t.catalog.card.traded, { n: viewQuantity })
                                                                                     : fillShopText(t.catalog.card.sold, { n: viewQuantity })}
-                                                                </span>
-
-                                                                {!group.isGrouped && (
-                                                                    <button
-                                                                        className="shop-card__details-button shop-card__details-button--inline"
-                                                                        type="button"
-                                                                        onClick={() =>
-                                                                            openDetails(item)
-                                                                        }
-                                                                    >
-                                                                        {t.catalog.card.moreInfo}
-                                                                        <span aria-hidden="true">
-                                                                            ↗
                                                                         </span>
-                                                                    </button>
-                                                                )}
-                                                            </div>
+                                                                    </div>
+                                                                </>
+                                                            ) : (
+                                                                <div className="shop-card__status-row">
+                                                                    <span className="shop-card__stock">
+                                                                        {item.listingMode ===
+                                                                        "service"
+                                                                            ? t.catalog.card.requestOpen
+                                                                            : view ===
+                                                                              "available"
+                                                                                ? fillShopText(t.catalog.card.inStock, { n: viewQuantity })
+                                                                                : view ===
+                                                                                  "reserved"
+                                                                                    ? fillShopText(t.catalog.card.reserved, { n: viewQuantity })
+                                                                                    : item.listingMode ===
+                                                                                        "trade"
+                                                                                      ? fillShopText(t.catalog.card.traded, { n: viewQuantity })
+                                                                                      : fillShopText(t.catalog.card.sold, { n: viewQuantity })}
+                                                                    </span>
+                                                                </div>
+                                                            )}
 
                                                             {view === "available" &&
                                                                 item.listingMode !==
@@ -1925,22 +2112,39 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                                                     </p>
                                                                 )}
 
-                                                            {itemCanBeAdded && (
-                                                                <button
-                                                                    className="shop-card__request-button"
-                                                                    type="button"
-                                                                    onClick={() =>
-                                                                        addToRequest(item)
-                                                                    }
-                                                                    disabled={
-                                                                        item.listingMode !==
-                                                                        "service" &&
-                                                                        requestedQuantity >=
-                                                                        inventory.available
-                                                                    }
-                                                                >
-                                                                    {requestButtonLabel}
-                                                                </button>
+                                                            {!group.isGrouped && (
+                                                                <div className="shop-card__actions-row">
+                                                                    {itemCanBeAdded && (
+                                                                        <button
+                                                                            className="shop-card__request-button"
+                                                                            type="button"
+                                                                            onClick={() =>
+                                                                                addToRequest(item)
+                                                                            }
+                                                                            disabled={
+                                                                                item.listingMode !==
+                                                                                "service" &&
+                                                                                requestedQuantity >=
+                                                                                inventory.available
+                                                                            }
+                                                                        >
+                                                                            {requestButtonLabel}
+                                                                        </button>
+                                                                    )}
+
+                                                                    <button
+                                                                        className="shop-card__details-button shop-card__details-button--inline"
+                                                                        type="button"
+                                                                        onClick={() =>
+                                                                            openDetails(item)
+                                                                        }
+                                                                    >
+                                                                        {t.catalog.card.moreInfo}
+                                                                        <span aria-hidden="true">
+                                                                            ↗
+                                                                        </span>
+                                                                    </button>
+                                                                </div>
                                                             )}
 
                                                             {view === "available" &&
@@ -2530,6 +2734,16 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                                 : fillShopText(t.catalog.card.showReverseAria, { name: selectedItem.name })
                                         }
                                         onClick={toggleCardSide}
+                                        onPointerMove={
+                                            selectedIsToploaderCard
+                                                ? moveToploaderGloss
+                                                : undefined
+                                        }
+                                        onPointerLeave={
+                                            selectedIsToploaderCard
+                                                ? resetToploaderGloss
+                                                : undefined
+                                        }
                                     >
                                         <span
                                             className={
@@ -2539,42 +2753,89 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                                     selectedItem.imageOrientation === "landscape"
                                                         ? "shop-card-flip__inner--landscape"
                                                         : "",
+                                                    selectedIsToploaderCard
+                                                        ? "shop-card-flip__inner--toploader"
+                                                        : "",
+                                                    !selectedIsToploaderCard
+                                                        ? "shop-card-flip__inner--labeled"
+                                                        : "",
                                                 ]
                                                     .filter(Boolean)
                                                     .join(" ")
                                             }
                                         >
-                                            <span className="shop-card-flip__face shop-card-flip__face--front">
-                                                <Image
-                                                    src={selectedItem.image}
-                                                    alt={selectedItem.alt}
-                                                    width={
-                                                        selectedItem.imageOrientation === "landscape" ? 1063 : 768
-                                                    }
-                                                    height={
-                                                        selectedItem.imageOrientation === "landscape" ? 768 : 1063
-                                                    }
-                                                    className="shop-card-flip__image"
-                                                    priority
-                                                />
+                                            <span
+                                                className={
+                                                    selectedIsToploaderCard
+                                                        ? "shop-card-flip__face shop-card-flip__face--front shop-card-flip__face--toploader-front"
+                                                        : "shop-card-flip__face shop-card-flip__face--front shop-card-flip__face--labeled"
+                                                }
+                                            >
+                                                        <ToploaderLabel
+                                                            item={selectedItem}
+                                                        />
+
+                                                        <span
+                                                            className="shop-flip-badge"
+                                                            aria-hidden="true"
+                                                        >
+                                                            ↻
+                                                        </span>
+
+                                                        <span className="shop-toploader-media">
+                                                            <Image
+                                                                src={selectedItem.image}
+                                                                alt={selectedItem.alt}
+                                                                width={
+                                                                    selectedItem.imageOrientation === "landscape" ? 1063 : 768
+                                                                }
+                                                                height={
+                                                                    selectedItem.imageOrientation === "landscape" ? 768 : 1063
+                                                                }
+                                                                className={
+                                                                    selectedItem.imageOrientation === "landscape"
+                                                                        ? "shop-toploader-image shop-toploader-image--contain"
+                                                                        : "shop-toploader-image"
+                                                                }
+                                                                priority
+                                                            />
+                                                        </span>
+
                                             </span>
 
-                                            <span className="shop-card-flip__face shop-card-flip__face--back">
-                                                <Image
-                                                    src={selectedItem.backImage}
-                                                    alt={
-                                                        selectedItem.backAlt ??
-                                                        fillShopText(t.catalog.card.reverseOf, { name: selectedItem.name })
-                                                    }
-                                                    width={
-                                                        selectedItem.imageOrientation === "landscape" ? 1063 : 768
-                                                    }
-                                                    height={
-                                                        selectedItem.imageOrientation === "landscape" ? 768 : 1063
-                                                    }
-                                                    className="shop-card-flip__image"
-                                                    priority
-                                                />
+                                            <span
+                                                className={
+                                                    selectedIsToploaderCard
+                                                        ? "shop-card-flip__face shop-card-flip__face--back shop-card-flip__face--toploader-back"
+                                                        : "shop-card-flip__face shop-card-flip__face--back shop-card-flip__face--labeled"
+                                                }
+                                            >
+                                                        <ToploaderLabel
+                                                            item={selectedItem}
+                                                        />
+
+                                                        <span className="shop-toploader-media">
+                                                            <Image
+                                                                src={selectedItem.backImage}
+                                                            alt={
+                                                                selectedItem.backAlt ??
+                                                                fillShopText(t.catalog.card.reverseOf, { name: selectedItem.name })
+                                                            }
+                                                            width={
+                                                                selectedItem.imageOrientation === "landscape" ? 1063 : 768
+                                                            }
+                                                            height={
+                                                                selectedItem.imageOrientation === "landscape" ? 768 : 1063
+                                                            }
+                                                            className={
+                                                                selectedItem.imageOrientation === "landscape"
+                                                                    ? "shop-toploader-image shop-toploader-image--contain"
+                                                                    : "shop-toploader-image"
+                                                            }
+                                                            priority
+                                                        />
+                                                    </span>
+
                                             </span>
                                         </span>
 
@@ -2588,27 +2849,47 @@ export default function ShopCatalog({ items, locale }: ShopCatalogProps) {
                                 ) : (
                                     <div
                                         className={
-                                            selectedItem.imageOrientation === "landscape"
-                                                ? "shop-modal__image-wrap shop-modal__image-wrap--landscape"
-                                                : "shop-modal__image-wrap"
+                                            selectedIsToploaderCard
+                                                ? `shop-modal__image-wrap shop-modal__image-wrap--toploader${selectedItem.imageOrientation === "landscape" ? " shop-modal__image-wrap--landscape" : ""}`
+                                                : selectedItem.imageOrientation === "landscape"
+                                                  ? "shop-modal__image-wrap shop-modal__image-wrap--labeled shop-modal__image-wrap--landscape"
+                                                  : "shop-modal__image-wrap shop-modal__image-wrap--labeled"
+                                        }
+                                        onPointerMove={
+                                            selectedIsToploaderCard
+                                                ? moveToploaderGloss
+                                                : undefined
+                                        }
+                                        onPointerLeave={
+                                            selectedIsToploaderCard
+                                                ? resetToploaderGloss
+                                                : undefined
                                         }
                                     >
-                                        <Image
-                                            src={selectedItem.image}
-                                            alt={selectedItem.alt}
-                                            width={
-                                                selectedItem.imageOrientation === "landscape"
-                                                    ? 608
-                                                    : 768
-                                            }
-                                            height={
-                                                selectedItem.imageOrientation === "landscape"
-                                                    ? 434
-                                                    : 1063
-                                            }
-                                            className="shop-modal__image"
-                                            priority
-                                        />
+                                        <ToploaderLabel item={selectedItem} />
+
+                                        <span className="shop-toploader-media">
+                                            <Image
+                                                src={selectedItem.image}
+                                                alt={selectedItem.alt}
+                                                width={
+                                                    selectedItem.imageOrientation === "landscape"
+                                                        ? 608
+                                                        : 768
+                                                }
+                                                height={
+                                                    selectedItem.imageOrientation === "landscape"
+                                                        ? 434
+                                                        : 1063
+                                                }
+                                                className={
+                                                    selectedItem.imageOrientation === "landscape"
+                                                        ? "shop-toploader-image shop-toploader-image--contain"
+                                                        : "shop-toploader-image"
+                                                }
+                                                priority
+                                            />
+                                        </span>
                                     </div>
                                 )}
                             </div>

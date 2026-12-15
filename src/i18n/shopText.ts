@@ -317,9 +317,9 @@ const shopEn = {
             notAvailableForPurchase:
                 "THIS LISTING IS NOT AVAILABLE FOR PURCHASE",
             flipHint: "TAP THE IMAGE TO FLIP IT",
-            showFrontAria: "Show front of {name}",
-            showReverseAria: "Show reverse of {name}",
-            reverseOf: "Reverse of {name}",
+            showFrontAria: "Show front side of {name}",
+            showReverseAria: "Show the other side of {name}",
+            reverseOf: "Other side of {name}",
         },
         pagination: {
             ariaLabel: "Catalog page navigation",
@@ -709,9 +709,9 @@ const shopEs: ShopText = {
             notAvailableForPurchase:
                 "ESTE ARTÍCULO NO ESTÁ DISPONIBLE PARA LA COMPRA",
             flipHint: "TOCA LA IMAGEN PARA VOLTEARLA",
-            showFrontAria: "Mostrar el frente de {name}",
-            showReverseAria: "Mostrar el dorso de {name}",
-            reverseOf: "Dorso de {name}",
+            showFrontAria: "Mostrar el lado frontal de {name}",
+            showReverseAria: "Mostrar el otro lado de {name}",
+            reverseOf: "Otro lado de {name}",
         },
         pagination: {
             ariaLabel: "Navegación de páginas del catálogo",
