@@ -7108,5 +7108,40 @@
     ],
     "reservationGroupId": "reservation-003",
     "groupOrder": 2
+  },
+  {
+    "id": "NVC-CRD-160",
+    "category": "card",
+    "name": "Cozy Glow",
+    "description": "Kayou Moon 8 R card of Cozy Glow.",
+    "generationOrSeries": "Kayou · Moon 8",
+    "condition": "Fresh from pack",
+    "fulfillment": "shipping",
+    "listingMode": "sale-or-trade",
+    "included": "Packed together in a small transparent resealable bag (ziploc or cellophane), pressed between two sheets of recycled cardboard for protection in shipping. Plus, every order may randomly include a freebie treat — completely at random!",
+    "rarity": "R",
+    "cardReference": "HY08-R-008L1",
+    "priceCop": 2000,
+    "inventory": {
+      "available": 1,
+      "reserved": 0,
+      "sold": 0
+    },
+    "image": "/images/shop/cards/moon-8/hy08-r-008l1-front.webp",
+    "backImage": "/images/shop/cards/moon-8/hy08-r-008l1-back.webp",
+    "alt": "Front of Kayou R Cozy Glow card HY08-R-008L1",
+    "backAlt": "Back of Kayou R Cozy Glow card HY08-R-008L1",
+    "tags": [
+      "cards",
+      "card",
+      "kayou",
+      "moon 8",
+      "moon8",
+      "brilliant-bright moon box 8",
+      "my little pony",
+      "mlp",
+      "cozy-glow",
+      "r"
+    ]
   }
 ]
