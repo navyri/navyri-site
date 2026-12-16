@@ -9015,6 +9015,12 @@ button.contact-calendar__day:disabled {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
 }
 
+.shop-flip-badge svg {
+  display: block;
+  width: 62%;
+  height: 62%;
+}
+
 /* In the modal the label is taller, so the badge centers on it there */
 .shop-card-flip__face--front .shop-flip-badge {
   top: 1.05rem;
@@ -10363,7 +10369,7 @@ html {
   margin: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  padding: 0.2rem 0.38rem;
+  padding: calc(0.2rem + 0.5px) 0.38rem calc(0.2rem - 0.5px);
   background: color-mix(in srgb, var(--wine) 10%, transparent);
   color: var(--muted);
   font-size: 0.49rem;
@@ -10378,6 +10384,9 @@ html {
 }
 
 .shop-card__stock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-color: color-mix(in srgb, var(--status-open) 50%, var(--border));
   color: var(--status-open);
 }
@@ -10939,6 +10948,18 @@ html {
 
 .shop-item-group--grouped {
   grid-column: 1 / -1;
+}
+
+/* Grouped cards: column layout with the stock row pinned to the
+   bottom, so pills keep their natural height and align across the
+   row instead of stretching tall with the text stuck at the top */
+.shop-item-group--grouped .shop-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-item-group--grouped .shop-card__status-row {
+  margin-top: auto;
 }
 
 .shop-item-group--grouped .shop-grid {
